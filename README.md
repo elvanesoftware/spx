@@ -1,32 +1,59 @@
-<p align="center"><img src="img/spx-logo.png" width="110" alt="SPX"></p>
+# SPX Clean
 
-<h1 align="center">SPX Clean – Scan · Purge · eXpand</h1>
+**Free PC cleaner for Windows 10 and 11.** SPX shows what's filling your disk, cleans real junk, and tells you
+what's safe to delete before you delete anything. No ads, no account, no "upgrade to Pro".
 
-<p align="center">Free up space on your Windows PC – safely.<br>
-<b><a href="https://spxclean.com">Website</a> · <a href="https://spxclean.com/download/SPX.exe">⬇ Download SPX.exe</a> · <a href="https://spxclean.com/changelog">What's new</a></b></p>
+**Download:** [spxclean.com](https://spxclean.com) · **What it deletes:** [spxclean.com/what-spx-deletes](https://spxclean.com/what-spx-deletes)
 
-![SPX Clean](img/space.png)
+SPX is open source. You can read every line that decides what gets deleted, build it yourself, and suggest
+improvements.
 
 ## What it does
-- **Home**: your PC at a glance (free space, RAM in use, space freed so far) and one big **Clean my PC** button for safe junk + RAM
-- **What's using my space**: every folder on your drive, sorted by size, with a plain answer to "can I delete it?"
-- **Junk cleaner**: temp files, browser and app caches, crash reports and update leftovers, removed safely
-- **RAM cleaner**: frees memory that idle programs are holding on to
-- **Programs**: every program marked Safe / Careful / Keep. SPX makes a restore point first and finds leftover folders after you uninstall
-- **Startup**: turn off programs that start with Windows and slow it down
-- **Big files, duplicates and old installers**: find forgotten videos, copies and setup files and send them to the Recycle Bin
-- **Remove old Windows**: free 10+ GB left behind by big Windows updates
-- **Auto-clean**: optional weekly clean of safe junk only
+- **What's using my space**: every folder on any drive, sorted by size (list or treemap), each labelled
+  *Safe to delete*, *Careful* or *Keep*, with a plain explanation.
+- **Junk cleaner**: temp files, browser and app caches, crash reports, Windows Update leftovers. Files in use are skipped.
+- **Programs**: uninstall one or several programs (including Microsoft Store apps), then remove the leftovers.
+  Drivers and parts of Windows are marked *Keep*.
+- **Big files & duplicates**, **remove old Windows (Windows.old)**, **RAM cleaner**, **startup programs**.
+- **Weekly auto-clean** with your own rules (only when plugged in, folders SPX must never touch).
+- **20 languages**: English, Română, Español, Português (Brasil), Français, Deutsch, Italiano, Nederlands, Polski,
+  Русский, Українська, Türkçe, العربية, हिन्दी, Bahasa Indonesia, Tiếng Việt, 日本語, 한국어, 简体中文, 繁體中文.
 
-## Install
-1. Download **SPX.exe** from [spxclean.com](https://spxclean.com/download/SPX.exe) or the [latest release](https://github.com/elvanesoftware/spx/releases/latest).
-2. Open it. If Windows shows *"Windows protected your PC"*, click **More info → Run anyway**. That's normal for new apps that aren't code-signed yet.
-3. SPX installs itself and adds Desktop and Start menu shortcuts. It updates itself when a new version comes out.
+## Safety rules
+- The Windows folder, Program Files and ProgramData are protected. SPX only cleans a few known cache and temp folders there.
+- Your own files go to the **Recycle Bin**, never straight to delete.
+- Every deleted file is written to a log (SPX › About › log).
+- The rules are in `spxlib/cleaning.py` (junk categories) and `spxlib/rules.py` (what each folder is).
 
-Works on Windows 10 and 11 (64-bit). Free, with no ads and no account.
+## Privacy
+Nothing is sent unless you say yes on first start. If you do, SPX sends only: a random install ID, the SPX and
+Windows version, the event (installed, opened, cleaned...) and how many bytes were freed. It never sends names,
+files, paths or your programs list. You can turn it off any time in About. The server setup is in `supabase/`,
+so you can see exactly what is stored and who can read it.
 
-## Is it safe?
-Your own files go to the Recycle Bin, never straight to deletion. SPX never touches Windows or Program Files, skips files that are in use, and logs everything it removes. Read more: [Is SPX Clean safe?](https://spxclean.com/safe)
+## Run or build from source
+Needs Windows 10/11 and Python 3.13.
 
----
-© 2026 Elvane Software. All rights reserved.
+```
+pip install -r requirements.txt
+python spx.py                 # run SPX
+pyinstaller SPX.spec          # build dist\SPX.exe (one file)
+```
+
+Command line: `SPX.exe --install`, `--uninstall`, `--auto` (weekly clean), `--portable` (run without installing).
+
+Updates downloaded by SPX are checked against a signature (`spxlib/updater.py`, `spxlib/ed25519.py`). Only the
+official releases are signed, so a build you make yourself won't auto-update to them.
+
+## Translations
+Texts live in `lang/<language>.json`. After changing texts in the code: `python tools/i18n_extract.py`, then
+`python tools/check_translations.py` must say "all OK". Corrections from native speakers are very welcome.
+
+## Contributing
+Bug reports and suggestions: open an issue. For changes to what SPX deletes, please explain why the folder is
+safe to clean. Being careful matters more here than cleaning more.
+
+## Licence
+[GPL-3.0](LICENSE). You may use, change and share SPX. Any copy you share must stay free and open under the same licence.
+
+© 2026 Elvane Software
