@@ -98,9 +98,23 @@ def remove_legacy():
     return had_task
 
 
+def folder_size(path):
+    total = 0
+    for _p, size, _m in S.walk_files(path, skip_excluded=False):
+        total += size
+    return total
+
+
 def install():
     os.makedirs(S.INSTALL_DIR, exist_ok=True)
-    if norm(sys.executable) != norm(S.INSTALLED_EXE):
+    if S.ONEDIR and norm(sys.executable) != norm(S.INSTALLED_EXE):
+        # one-folder build started from somewhere else (SPX-Setup.exe normally unpacks it straight into the
+        # install folder, so this is only for a copied folder): copy SPX.exe + _internal over the installed copy
+        try:
+            shutil.copytree(os.path.dirname(sys.executable), S.INSTALL_DIR, dirs_exist_ok=True)
+        except shutil.Error as e:
+            raise PermissionError(str(e)) from e    # a file in use: the installed SPX is still open
+    elif norm(sys.executable) != norm(S.INSTALLED_EXE):
         # copy next to it first, then swap in one step: if anything fails, the old SPX keeps working
         tmp = S.INSTALLED_EXE + ".new"
         try:
@@ -134,27 +148,40 @@ def install():
                             ("InstallDate", datetime.date.today().strftime("%Y%m%d"))):
             winreg.SetValueEx(k, name, 0, winreg.REG_SZ, value)
         winreg.SetValueEx(k, "EstimatedSize", 0, winreg.REG_DWORD,
-                          os.path.getsize(S.INSTALLED_EXE) // 1024)
+                          (folder_size(S.INSTALL_DIR) if S.ONEDIR else os.path.getsize(S.INSTALLED_EXE)) // 1024)
         winreg.SetValueEx(k, "NoModify", 0, winreg.REG_DWORD, 1)
         winreg.SetValueEx(k, "NoRepair", 0, winreg.REG_DWORD, 1)
     if remove_legacy() or S.task_exists():
         tr = subprocess.list2cmdline([S.INSTALLED_EXE, "--auto"])
         subprocess.run(["schtasks", "/create", "/f", "/tn", S.TASK_NAME, "/sc", "daily", "/st", "13:00",
                         "/tr", tr], capture_output=True, creationflags=NO_WINDOW)
+    if not S.STORE:                 # daily check that tells the user about a new SPX (can be turned off in About)
+        S.set_update_task(S.get_settings().get("update_notify", True) or bool(S.get_settings().get("auto_update")))
     # make Explorer pick up the new icon
     subprocess.run(["ie4uinit.exe", "-show"], capture_output=True, creationflags=NO_WINDOW)
 
 
 def remove_install_dir():
-    """Remove SPX's folder. A running exe can't be deleted, but Windows lets it be moved:
-    move it to the temp folder (cleaned like any other temp file) and delete the rest."""
+    """Remove SPX's folder. A running exe (and the files it has open) can't be deleted, but Windows lets them be
+    moved: move them to the temp folder (cleaned like any other temp file) and delete the rest. Anything still
+    left is removed by a hidden command a few seconds after SPX has closed."""
     if norm(os.path.dirname(sys.executable)) == norm(S.INSTALL_DIR):
-        parked = j(TEMP or os.path.dirname(S.INSTALL_DIR), f"SPX-removed-{os.getpid()}.exe")
+        park = TEMP or os.path.dirname(S.INSTALL_DIR)
+        moves = [(sys.executable, j(park, f"SPX-removed-{os.getpid()}.exe"))]
+        if S.ONEDIR:
+            moves.append((j(S.INSTALL_DIR, "_internal"), j(park, f"SPX-removed-{os.getpid()}-files")))
+        for src, dst in moves:
+            try:
+                os.replace(src, dst)
+            except OSError:
+                pass
+    shutil.rmtree(S.INSTALL_DIR, ignore_errors=True)
+    if os.path.isdir(S.INSTALL_DIR):
         try:
-            os.replace(sys.executable, parked)
+            subprocess.Popen(f'cmd /c ping -n 5 127.0.0.1 >nul & rmdir /s /q "{S.INSTALL_DIR}"',
+                             creationflags=NO_WINDOW | 0x00000200)      # new process group: outlives SPX, no console window
         except OSError:
             pass
-    shutil.rmtree(S.INSTALL_DIR, ignore_errors=True)
 
 
 def uninstall(ask=True):
@@ -165,6 +192,8 @@ def uninstall(ask=True):
     S.report("uninstall_spx", wait=True)
     if S.task_exists():
         S.set_auto_task(False)
+    if S.task_exists(S.UPDATE_TASK):
+        S.set_update_task(False)
     S.set_explorer_menu(False)
     for lnk in shortcut_paths():
         try:

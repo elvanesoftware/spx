@@ -687,5 +687,11 @@
  "winget stopped with code {code}": "توقف winget بالرمز {code}",
  "It took too long and was stopped.": "استغرق وقتًا طويلاً وتم إيقافه.",
  "Something went wrong (code {code}).": "حدث خطأ ما (الرمز {code}).",
- "Click ✖ to try again.": "انقر على ✖ للمحاولة مرة أخرى."
+ "Click ✖ to try again.": "انقر على ✖ للمحاولة مرة أخرى.",
+ "Tell me when a new version is out": "أبلغني عند صدور إصدار جديد",
+ "Install updates automatically": "تثبيت التحديثات تلقائيًا",
+ "SPX updated": "تم تحديث SPX",
+ "SPX was updated to version {version}.": "تم تحديث SPX إلى الإصدار {version}.",
+ "SPX update available": "يتوفر تحديث لـ SPX",
+ "SPX {version} is ready. Open SPX to update - it takes a few seconds.": "SPX {version} جاهز. افتح SPX للتحديث - يستغرق ذلك بضع ثوانٍ."
 }

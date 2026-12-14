@@ -37,10 +37,11 @@ Needs Windows 10/11 and Python 3.13.
 ```
 pip install -r requirements.txt
 python spx.py                 # run SPX
-pyinstaller SPX.spec          # build dist\SPX.exe (one file)
+pyinstaller SPX.spec          # build dist\SPX\ (SPX.exe + _internal, one folder, no UPX)
+python tools/make_setup.py    # build + wrap it in the installer: dist\SPX-Setup.exe (needs Inno Setup 6)
 ```
 
-Command line: `SPX.exe --install`, `--uninstall`, `--auto` (weekly clean), `--portable` (run without installing).
+Command line: `SPX.exe --install`, `--uninstall`, `--auto` (weekly clean), `--check-update` (daily update check), `--portable` (run without installing).
 
 Updates downloaded by SPX are checked against a signature (`spxlib/updater.py`, `spxlib/ed25519.py`). Only the
 official releases are signed, so a build you make yourself won't auto-update to them.

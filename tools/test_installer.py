@@ -23,6 +23,9 @@ spx.DESKTOP = os.path.join(T, "Desktop")
 spx.START_MENU = os.path.join(T, "StartMenu")
 spx.UNINSTALL_KEY = FAKE_KEY
 spx.TASK_NAME = "SPX-InstallerTest-task"
+spx.UPDATE_TASK = "SPX-InstallerTest-update"
+spx.SETTINGS_FILE = os.path.join(spx.INSTALL_DIR, "settings.json")
+spx.STATS_FILE = os.path.join(spx.INSTALL_DIR, "stats.json")
 spx.LEGACY_TASK = "SPX-InstallerTest-legacy"
 spx.LEGACY_DIR = os.path.join(T, "legacy")
 spx.OLD_SPX_DIR = os.path.join(T, "old-spx-2.0")
@@ -83,6 +86,7 @@ try:
     check("old 2.0 folder removed, its logs kept",
           not os.path.exists(spx.OLD_SPX_DIR) and os.path.isfile(os.path.join(spx.LOG_DIR, "clean_old.log")))
     check("no weekly task created (it wasn't on)", not spx.task_exists())
+    check("daily update check created", spx.task_exists(spx.UPDATE_TASK))
 
     print("\n2. Update 2.1.0 -> new version, with weekly auto-clean on")
     ok, msg = spx.set_auto_task(True)
@@ -124,11 +128,13 @@ try:
     check("shortcuts removed", not os.listdir(spx.DESKTOP) and not os.listdir(spx.START_MENU))
     check("Apps list entry removed", reg_value("DisplayName") is None)
     check("weekly task removed", not spx.task_exists())
+    check("update check removed", not spx.task_exists(spx.UPDATE_TASK))
     check("right-click menu removed", not spx.explorer_menu_on())
 finally:
     sys.executable = orig_exe
     for cleanup in (lambda: winreg.DeleteKey(winreg.HKEY_CURRENT_USER, FAKE_KEY),
                     lambda: spx.set_auto_task(False) if spx.task_exists() else None,
+                    lambda: spx.set_update_task(False) if spx.task_exists(spx.UPDATE_TASK) else None,
                     lambda: spx.set_explorer_menu(False),
                     lambda: shutil.rmtree(T, ignore_errors=True)):
         try:

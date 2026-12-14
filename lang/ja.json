@@ -687,5 +687,11 @@
  "winget stopped with code {code}": "winget がコード {code} で停止しました",
  "It took too long and was stopped.": "時間がかかりすぎたため中止しました。",
  "Something went wrong (code {code}).": "問題が発生しました (コード {code})。",
- "Click ✖ to try again.": "✖ をクリックすると再試行します。"
+ "Click ✖ to try again.": "✖ をクリックすると再試行します。",
+ "Tell me when a new version is out": "新しいバージョンが出たら知らせる",
+ "Install updates automatically": "アップデートを自動でインストール",
+ "SPX updated": "SPX を更新しました",
+ "SPX was updated to version {version}.": "SPX をバージョン {version} に更新しました。",
+ "SPX update available": "SPX のアップデートがあります",
+ "SPX {version} is ready. Open SPX to update - it takes a few seconds.": "SPX {version} の準備ができました。SPX を開くと数秒で更新できます。"
 }

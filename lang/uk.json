@@ -687,5 +687,11 @@
  "winget stopped with code {code}": "winget зупинився з кодом {code}",
  "It took too long and was stopped.": "Це тривало надто довго, і процес було зупинено.",
  "Something went wrong (code {code}).": "Щось пішло не так (код {code}).",
- "Click ✖ to try again.": "Натисніть ✖, щоб спробувати ще раз."
+ "Click ✖ to try again.": "Натисніть ✖, щоб спробувати ще раз.",
+ "Tell me when a new version is out": "Повідомляти про вихід нової версії",
+ "Install updates automatically": "Встановлювати оновлення автоматично",
+ "SPX updated": "SPX оновлено",
+ "SPX was updated to version {version}.": "SPX оновлено до версії {version}.",
+ "SPX update available": "Доступне оновлення SPX",
+ "SPX {version} is ready. Open SPX to update - it takes a few seconds.": "SPX {version} готовий. Відкрийте SPX, щоб оновити - це займе кілька секунд."
 }

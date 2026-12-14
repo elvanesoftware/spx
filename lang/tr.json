@@ -687,5 +687,11 @@
  "winget stopped with code {code}": "winget {code} koduyla durdu",
  "It took too long and was stopped.": "Çok uzun sürdü ve durduruldu.",
  "Something went wrong (code {code}).": "Bir şeyler ters gitti (kod {code}).",
- "Click ✖ to try again.": "Yeniden denemek için ✖ simgesine tıklayın."
+ "Click ✖ to try again.": "Yeniden denemek için ✖ simgesine tıklayın.",
+ "Tell me when a new version is out": "Yeni sürüm çıktığında bana haber ver",
+ "Install updates automatically": "Güncellemeleri otomatik yükle",
+ "SPX updated": "SPX güncellendi",
+ "SPX was updated to version {version}.": "SPX {version} sürümüne güncellendi.",
+ "SPX update available": "SPX güncellemesi var",
+ "SPX {version} is ready. Open SPX to update - it takes a few seconds.": "SPX {version} hazır. Güncellemek için SPX'i açın - birkaç saniye sürer."
 }

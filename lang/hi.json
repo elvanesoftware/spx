@@ -687,5 +687,11 @@
  "winget stopped with code {code}": "winget कोड {code} के साथ रुक गया",
  "It took too long and was stopped.": "इसमें बहुत समय लगा और इसे रोक दिया गया।",
  "Something went wrong (code {code}).": "कुछ गड़बड़ हो गई (कोड {code})।",
- "Click ✖ to try again.": "फिर से कोशिश करने के लिए ✖ पर क्लिक करें।"
+ "Click ✖ to try again.": "फिर से कोशिश करने के लिए ✖ पर क्लिक करें।",
+ "Tell me when a new version is out": "नया वर्ज़न आने पर मुझे बताएँ",
+ "Install updates automatically": "अपडेट अपने-आप इंस्टॉल करें",
+ "SPX updated": "SPX अपडेट हो गया",
+ "SPX was updated to version {version}.": "SPX को वर्ज़न {version} पर अपडेट किया गया।",
+ "SPX update available": "SPX अपडेट उपलब्ध है",
+ "SPX {version} is ready. Open SPX to update - it takes a few seconds.": "SPX {version} तैयार है। अपडेट करने के लिए SPX खोलें - इसमें कुछ सेकंड लगते हैं।"
 }

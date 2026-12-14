@@ -687,5 +687,11 @@
  "winget stopped with code {code}": "winget berhenti dengan kode {code}",
  "It took too long and was stopped.": "Terlalu lama dan dihentikan.",
  "Something went wrong (code {code}).": "Terjadi kesalahan (kode {code}).",
- "Click ✖ to try again.": "Klik ✖ untuk mencoba lagi."
+ "Click ✖ to try again.": "Klik ✖ untuk mencoba lagi.",
+ "Tell me when a new version is out": "Beri tahu saya saat ada versi baru",
+ "Install updates automatically": "Instal pembaruan secara otomatis",
+ "SPX updated": "SPX diperbarui",
+ "SPX was updated to version {version}.": "SPX telah diperbarui ke versi {version}.",
+ "SPX update available": "Pembaruan SPX tersedia",
+ "SPX {version} is ready. Open SPX to update - it takes a few seconds.": "SPX {version} sudah siap. Buka SPX untuk memperbarui - hanya beberapa detik."
 }

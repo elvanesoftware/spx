@@ -687,5 +687,11 @@
  "winget stopped with code {code}": "winget이 코드 {code}(으)로 중지되었습니다",
  "It took too long and was stopped.": "시간이 너무 오래 걸려 중단되었습니다.",
  "Something went wrong (code {code}).": "문제가 발생했습니다 (코드 {code}).",
- "Click ✖ to try again.": "다시 시도하려면 ✖를 클릭하세요."
+ "Click ✖ to try again.": "다시 시도하려면 ✖를 클릭하세요.",
+ "Tell me when a new version is out": "새 버전이 나오면 알려주기",
+ "Install updates automatically": "업데이트 자동 설치",
+ "SPX updated": "SPX 업데이트됨",
+ "SPX was updated to version {version}.": "SPX가 버전 {version}(으)로 업데이트되었습니다.",
+ "SPX update available": "SPX 업데이트 가능",
+ "SPX {version} is ready. Open SPX to update - it takes a few seconds.": "SPX {version} 준비 완료. SPX를 열어 업데이트하세요 - 몇 초면 됩니다."
 }

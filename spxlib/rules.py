@@ -53,6 +53,28 @@ def junk_roots():
     return _junk_roots
 
 
+_bases = None
+_junk_match = None
+
+
+def _base_paths():
+    """Windows' own folders, normalised once (classify runs for every folder of a drive)."""
+    global _bases
+    if _bases is None:
+        _bases = (norm(WINDIR), norm(PROGFILES), norm(PROGFILES86), norm(PROGRAMDATA), norm(LOCAL),
+                  norm(SYSDRIVE).rstrip("\\"))
+    return _bases
+
+
+def _is_junk_root(p):
+    global _junk_match
+    if _junk_match is None:
+        roots = junk_roots()
+        _junk_match = (frozenset(roots), tuple(r + "\\" for r in roots))
+    exact, prefixes = _junk_match
+    return p in exact or p.startswith(prefixes)
+
+
 def classify(path, is_dir=True):
     """Return (kind, explanation) for a file or folder."""
     p = norm(path)
@@ -60,12 +82,12 @@ def classify(path, is_dir=True):
     # path parts below the drive root, on any drive (C:, D:, USB...)
     parts = p[3:].split("\\") if len(p) > 3 and p[1:3] == ":\\" else []
     top = parts[0] if parts else ""
-    other_drive = not p.startswith(norm(SYSDRIVE))
+    other_drive = not p.startswith(_base_paths()[5])
     if other_drive and top in ("program files", "program files (x86)"):
         return "program", _("Installed programs on this drive. Remove them from the Programs tab, never by deleting files.")
     if other_drive and top == "steamlibrary" and len(parts) == 1:
         return "game", _("Your Steam games on this drive. Uninstall them from Steam to free space.")
-    win, pf, pf86, pd = norm(WINDIR), norm(PROGFILES), norm(PROGFILES86), norm(PROGRAMDATA)
+    win, pf, pf86, pd, local, sysdrive = _base_paths()
 
     def under(root):
         return p == root or p.startswith(root + "\\")
@@ -86,9 +108,8 @@ def classify(path, is_dir=True):
         if top == "windows.old":
             return "oldwin", _(OLD_WINDOWS_TEXT)
         return "system", _("Temporary files of a Windows update in progress. Disk Cleanup removes them when done.")
-    for r in junk_roots():
-        if under(r):
-            return "junk", _("Temporary or cache files. Apps and Windows rebuild them when needed.")
+    if _is_junk_root(p):
+        return "junk", _("Temporary or cache files. Apps and Windows rebuild them when needed.")
     if under(j(win, "temp")) or under(j(win, "softwaredistribution", "download")):
         return "junk", _("Temporary Windows files. Safe to delete (needs admin).")
     if under(j(win, "installer")):
@@ -113,7 +134,7 @@ def classify(path, is_dir=True):
         return "game", _("Game. Uninstall it from its launcher or from the Programs tab.")
     if under(j(pf, "windowsapps")):
         return "program", _("Microsoft Store apps. Remove them in Windows Settings → Apps.")
-    if under(pf) or under(pf86) or under(j(norm(LOCAL), "programs")):
+    if under(pf) or under(pf86) or under(j(local, "programs")):
         return "program", _("Installed program. Remove it from the Programs tab, never by deleting files.")
     in_appdata = "appdata" in parts or under(pd)
     if in_appdata and JUNK_SEGMENTS.intersection(parts[1:]):
@@ -143,6 +164,6 @@ def classify(path, is_dir=True):
         if parts[2].startswith("."):
             return "appdata", _("Settings folder of a program or tool.")
         return "user", _("Inside your user folder. Probably yours - check before deleting.")
-    if p.rstrip("\\") == norm(SYSDRIVE).rstrip("\\"):
+    if p.rstrip("\\") == sysdrive:
         return "system", _("Your main drive.")
     return "unknown", _("Not a standard Windows folder. Check what it is before deleting.")

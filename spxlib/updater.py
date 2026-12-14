@@ -113,3 +113,88 @@ def finish_update():
                                          "Close SPX and run the update again."), "SPX", 0x30)
         return
     subprocess.Popen([S.INSTALLED_EXE], creationflags=NO_WINDOW)
+
+
+# ------------------------------------------------ update notifications (2.11+)
+# A small scheduled task runs "SPX.exe --check-update" once a day (and soon after the PC starts if that time was
+# missed). If spxclean.com has a newer signed SPX it shows a Windows notification once per version, or - when the
+# user turned on "Install updates automatically" - downloads and installs it quietly (never while SPX is open).
+def set_update_task(on):
+    """Turn the daily update check on or off. Returns (ok, message)."""
+    if not on:
+        r = subprocess.run(["schtasks", "/delete", "/f", "/tn", S.UPDATE_TASK], capture_output=True, text=True,
+                           creationflags=NO_WINDOW)
+        return r.returncode == 0, (r.stderr or r.stdout).strip()
+    cmd = S.self_command("--check-update") if not S.FROZEN else [S.launcher_exe(), "--check-update"]
+    esc = lambda t: t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    xml = f"""<?xml version="1.0" encoding="UTF-16"?>
+<Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
+  <RegistrationInfo><Description>Checks spxclean.com once a day for a new version of SPX.</Description></RegistrationInfo>
+  <Triggers><CalendarTrigger><StartBoundary>2026-01-01T12:00:00</StartBoundary><Enabled>true</Enabled>
+    <ScheduleByDay><DaysInterval>1</DaysInterval></ScheduleByDay></CalendarTrigger></Triggers>
+  <Settings><MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
+    <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries><StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>
+    <StartWhenAvailable>true</StartWhenAvailable><RunOnlyIfNetworkAvailable>true</RunOnlyIfNetworkAvailable>
+    <ExecutionTimeLimit>PT30M</ExecutionTimeLimit><Enabled>true</Enabled></Settings>
+  <Actions><Exec><Command>{esc(cmd[0])}</Command><Arguments>{esc(subprocess.list2cmdline(cmd[1:]))}</Arguments></Exec></Actions>
+</Task>"""
+    path = j(TEMP, f"spx-update-task-{os.getpid()}.xml")
+    try:
+        with open(path, "w", encoding="utf-16") as f:
+            f.write(xml)
+        r = subprocess.run(["schtasks", "/create", "/f", "/tn", S.UPDATE_TASK, "/xml", path], capture_output=True,
+                           text=True, creationflags=NO_WINDOW)
+        return r.returncode == 0, (r.stderr or r.stdout).strip()
+    except OSError as e:
+        return False, str(e)
+    finally:
+        try:
+            os.remove(path)
+        except OSError:
+            pass
+
+
+def spx_window_open():
+    """True if another SPX (the window) is running - then a background update must not close it."""
+    try:
+        out = subprocess.run(["tasklist", "/fo", "csv", "/nh", "/fi", "IMAGENAME eq SPX.exe"], capture_output=True,
+                             text=True, creationflags=NO_WINDOW).stdout
+    except OSError:
+        return True
+    return sum(1 for line in out.splitlines() if line.lower().startswith('"spx.exe"')) > 1
+
+
+def background_update_check(force=False):
+    """What the daily task runs (SPX.exe --check-update). Quiet: never opens a window, never raises."""
+    if S.STORE or not UPDATE_URL:
+        return
+    cfg = S.get_settings()
+    notify_on, auto = cfg.get("update_notify", True), bool(cfg.get("auto_update"))
+    if not (notify_on or auto):
+        return
+    if not force and time.time() - float(cfg.get("update_checked") or 0) < 20 * 3600:
+        return                              # at most once a day, also when the PC is started several times
+    try:
+        info = check_for_update()
+    except (OSError, ValueError):
+        return                              # offline or the site is down: try again at the next run
+    S.set_setting("update_checked", time.time())
+    if not info:
+        return
+    if auto and not spx_window_open():
+        try:
+            path = download_update(info)
+            if not spx_window_open():       # SPX may have been opened while the update was downloading
+                # first note it down and notify: the setup closes every SPX.exe, this process too
+                S.set_setting("update_notified", info["version"])
+                S.notify(_("SPX updated"), _("SPX was updated to version {version}.").format(version=info["version"]))
+                # the setup (2.11+) installs without any window and does not open SPX afterwards
+                subprocess.Popen([path, "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"], creationflags=NO_WINDOW)
+                return
+        except (OSError, ValueError):
+            pass                            # couldn't download now: tell the user instead
+    if notify_on and cfg.get("update_notified") != info["version"]:
+        S.set_setting("update_notified", info["version"])
+        S.notify(_("SPX update available"),
+                 _("SPX {version} is ready. Open SPX to update - it takes a few seconds.").format(
+                     version=info["version"]))

@@ -687,5 +687,11 @@
  "winget stopped with code {code}": "winget is gestopt met code {code}",
  "It took too long and was stopped.": "Het duurde te lang en is gestopt.",
  "Something went wrong (code {code}).": "Er ging iets mis (code {code}).",
- "Click ✖ to try again.": "Klik op ✖ om het opnieuw te proberen."
+ "Click ✖ to try again.": "Klik op ✖ om het opnieuw te proberen.",
+ "Tell me when a new version is out": "Laat het me weten als er een nieuwe versie is",
+ "Install updates automatically": "Updates automatisch installeren",
+ "SPX updated": "SPX bijgewerkt",
+ "SPX was updated to version {version}.": "SPX is bijgewerkt naar versie {version}.",
+ "SPX update available": "SPX-update beschikbaar",
+ "SPX {version} is ready. Open SPX to update - it takes a few seconds.": "SPX {version} staat klaar. Open SPX om bij te werken - het duurt een paar seconden."
 }

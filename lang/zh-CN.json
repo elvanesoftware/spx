@@ -687,5 +687,11 @@
  "winget stopped with code {code}": "winget 已停止，代码 {code}",
  "It took too long and was stopped.": "耗时太久，已停止。",
  "Something went wrong (code {code}).": "出了点问题（代码 {code}）。",
- "Click ✖ to try again.": "点击 ✖ 重试。"
+ "Click ✖ to try again.": "点击 ✖ 重试。",
+ "Tell me when a new version is out": "有新版本时通知我",
+ "Install updates automatically": "自动安装更新",
+ "SPX updated": "SPX 已更新",
+ "SPX was updated to version {version}.": "SPX 已更新到 {version} 版。",
+ "SPX update available": "SPX 有可用更新",
+ "SPX {version} is ready. Open SPX to update - it takes a few seconds.": "SPX {version} 已就绪。打开 SPX 即可更新 - 只需几秒钟。"
 }

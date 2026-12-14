@@ -687,5 +687,11 @@
  "winget stopped with code {code}": "winget đã dừng với mã {code}",
  "It took too long and was stopped.": "Mất quá nhiều thời gian nên đã dừng.",
  "Something went wrong (code {code}).": "Đã xảy ra lỗi (mã {code}).",
- "Click ✖ to try again.": "Nhấp vào ✖ để thử lại."
+ "Click ✖ to try again.": "Nhấp vào ✖ để thử lại.",
+ "Tell me when a new version is out": "Báo cho tôi khi có phiên bản mới",
+ "Install updates automatically": "Tự động cài đặt bản cập nhật",
+ "SPX updated": "Đã cập nhật SPX",
+ "SPX was updated to version {version}.": "SPX đã được cập nhật lên phiên bản {version}.",
+ "SPX update available": "Có bản cập nhật SPX",
+ "SPX {version} is ready. Open SPX to update - it takes a few seconds.": "SPX {version} đã sẵn sàng. Mở SPX để cập nhật - chỉ mất vài giây."
 }

@@ -16,6 +16,7 @@ Command line:
   SPX.exe --install       install silently for the current user
   SPX.exe --uninstall     remove SPX
   SPX.exe --auto          silent clean of safe caches, at most once a week
+  SPX.exe --check-update  daily: notify about (or install) a new SPX version
   py spx.py --scan        text report only, deletes nothing (developer use)
 """
 import ctypes
@@ -43,7 +44,7 @@ sys.modules.setdefault("spx", sys.modules[__name__])   # spxlib modules do `impo
 
 APP_NAME = "SPX"
 APP_LONG = "SPX - Scan · Purge · eXpand"
-APP_VERSION = "2.10.0"
+APP_VERSION = "2.11.0"
 PUBLISHER = "Elvane Software"
 FEEDBACK_EMAIL = "support@spxclean.com"
 CONSENT_VERSION = 2   # 2 = the stats question also covers error reports (2.9.1+); errors need this
@@ -66,12 +67,17 @@ if FROZEN:
     # every SPX this one starts (restart after Theme/Language, Deep clean mode, updates) must unpack its own files:
     # otherwise it reuses this one's temp folder, which Windows deletes when this one closes -> "couldn't read sv.tcl"
     os.environ["PYINSTALLER_RESET_ENVIRONMENT"] = "1"
+# 2.11+: one-folder build - SPX.exe sits next to its _internal folder (delivered by SPX-Setup.exe) instead of
+# unpacking itself to the temp folder on every start
+ONEDIR = FROZEN and os.path.normcase(os.path.dirname(getattr(sys, "_MEIPASS", "") or "?")) == \
+    os.path.normcase(os.path.dirname(sys.executable))
 
 INSTALL_DIR = os.path.join(LOCAL, "Programs", APP_NAME)   # standard per-user program folder
 INSTALLED_EXE = os.path.join(INSTALL_DIR, "SPX.exe")
 LOG_DIR = os.path.join(INSTALL_DIR, "logs")
 AUTO_STAMP = os.path.join(INSTALL_DIR, "last_auto_clean.txt")
 TASK_NAME = "SPX weekly clean"
+UPDATE_TASK = "SPX update check"         # daily: tells the user about a new version (2.11+)
 UNINSTALL_KEY = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\SPX"
 LEGACY_DIR = os.path.join(LOCAL, "JunkCleaner")          # version 1 ("Junk Cleaner")
 OLD_SPX_DIR = os.path.join(LOCAL, APP_NAME)                # SPX 2.0 install folder
@@ -439,7 +445,8 @@ from spxlib.telemetry import (  # Anonymous usage stats and error reports (only 
 
 
 from spxlib.updater import (  # Updates from spxclean.com: check (signed version.json), download (SHA-
-    UPDATE_REPO, UPDATE_URL, check_for_update, download_update, finish_update, parse_version)
+    UPDATE_REPO, UPDATE_URL, background_update_check, check_for_update, download_update, finish_update, parse_version,
+    set_update_task, spx_window_open)
 
 
 from spxlib.appupdates import (  # App updates: which installed apps have a newer version (winget), updating them
@@ -2726,6 +2733,23 @@ def run_gui():
                 root.destroy()
         ttk.Button(about_btns, text=_("Uninstall SPX"), command=do_uninstall_self).pack(side="left", padx=10)
 
+    if not STORE:                       # new versions: a Windows notification, or install them by themselves
+        upd_row = ttk.Frame(t_about)
+        upd_row.pack(anchor="w", pady=(0, 12))
+        notify_var = tk.BooleanVar(value=get_settings().get("update_notify", True))
+        auto_upd_var = tk.BooleanVar(value=bool(get_settings().get("auto_update")))
+
+        def save_update_options():
+            set_setting("update_notify", notify_var.get())
+            set_setting("auto_update", auto_upd_var.get())
+            if FROZEN and norm(sys.executable) == norm(INSTALLED_EXE):
+                threading.Thread(target=set_update_task, args=(notify_var.get() or auto_upd_var.get(),),
+                                 daemon=True).start()
+        ttk.Checkbutton(upd_row, text=_("Tell me when a new version is out"), variable=notify_var,
+                        command=save_update_options).pack(side="left")
+        ttk.Checkbutton(upd_row, text=_("Install updates automatically"), variable=auto_upd_var,
+                        command=save_update_options).pack(side="left", padx=(18, 0))
+
     privacy = ttk.Frame(t_about, style="Card.TFrame", padding=(14, 10))
     privacy.pack(fill="x", pady=(4, 0))
     tele_var = tk.BooleanVar(value=get_settings().get("telemetry") is True)
@@ -3122,7 +3146,8 @@ def run_gui():
                         status.config(text=_("SPX {version} is available - About → Check for updates.").format(version=info['version']))
                 elif kind == "update_ready":
                     status.config(text=_("Installing the update..."))
-                    subprocess.Popen([data, "--update"], creationflags=NO_WINDOW)
+                    # the setup (2.11+): only a progress bar, no questions, and SPX opens again when it's done
+                    subprocess.Popen([data, "/SILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/LAUNCH"], creationflags=NO_WINDOW)
                     root.after(300, root.destroy)
                 elif kind == "update_failed":
                     set_busy(False, _("Update failed."))
@@ -3436,6 +3461,8 @@ if __name__ == "__main__":
         run_auto_clean(force="--force" in args)
     elif "--uninstall" in args:
         uninstall(ask="--quiet" not in args)
+    elif "--check-update" in args:    # the daily update check (scheduled task)
+        background_update_check(force="--force" in args)
     elif "--update" in args:
         finish_update()
     elif "--install" in args:

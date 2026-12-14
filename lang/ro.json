@@ -687,5 +687,11 @@
  "winget stopped with code {code}": "winget s-a oprit cu codul {code}",
  "It took too long and was stopped.": "A durat prea mult și a fost oprit.",
  "Something went wrong (code {code}).": "Ceva nu a mers bine (cod {code}).",
- "Click ✖ to try again.": "Apasă pe ✖ ca să încerci din nou."
+ "Click ✖ to try again.": "Apasă pe ✖ ca să încerci din nou.",
+ "Tell me when a new version is out": "Anunță-mă când apare o versiune nouă",
+ "Install updates automatically": "Instalează actualizările automat",
+ "SPX updated": "SPX actualizat",
+ "SPX was updated to version {version}.": "SPX a fost actualizat la versiunea {version}.",
+ "SPX update available": "Actualizare SPX disponibilă",
+ "SPX {version} is ready. Open SPX to update - it takes a few seconds.": "SPX {version} este gata. Deschide SPX ca să actualizezi - durează câteva secunde."
 }
