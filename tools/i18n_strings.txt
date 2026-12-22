@@ -68,628 +68,638 @@
 68	♻  Send to Recycle Bin
 69	📦  Go to Programs
 70	You told SPX never to touch this folder (Auto-clean settings → Folders SPX never touches).
-71	Checking the old Windows backup for personal files...
-72	Empty Recycle Bin
-73	Delete everything in the Recycle Bin forever?
-74	Delete junk
-75	Delete the contents of\n{path}\n\n({values})\n{why}\n\nFiles in use or changed in the last 24 hours are kept.
-76	Deleting {path}...
-77	Deleting
-78	Protected
-79	SPX doesn't remove Windows, program or main user folders.
-80	\n\n⚠ This is app data. Only remove it if the app is uninstalled, or you may lose its settings, saves or logins.
-81	\n\n⚠ SPX doesn't know what this is. Make sure you don't need it.
-82	\n\nClose the app it belongs to first.
-83	Send to Recycle Bin
-84	Move this to the Recycle Bin?\n\n{path}\n({values}){warn}\n\nYou can restore it from the Recycle Bin. Space is freed when you empty it.
-85	Moved {path} to the Recycle Bin ({size}). Empty the Recycle Bin to free the space.
-86	Couldn't move it - some files may be in use.
-87	Find out exactly what fills drive {drive} - and what you can safely delete.
-88	Press 'Analyse drive {drive}' to start. Double-click a folder to look inside it.
-89	Press 'Analyse' to start. Double-click a folder to look inside it.
-90	 🧹  Junk cleaner 
-91	Caches, temp files and leftovers - safe to remove. Click a row to tick or untick it.
-92	Category
-93	Files
-94	Note
-95	Auto-clean every week
-96	🧹  Clean selected
-97	Scan
-98	Could not change the weekly clean:\n{msg}
-99	Weekly auto-clean on
-100	Once a week SPX will quietly clean temp files, crash dumps, shader caches and the caches of closed apps.\n\nIt never empties the Recycle Bin and never touches your own files.
-101	Weekly auto-clean is ON
-102	Weekly auto-clean is OFF
-103	Auto-clean settings
-104	When SPX may clean by itself
-105	Only when the PC is plugged in (not on battery)
-106	Only when I haven't used the PC for 10 minutes
-107	Show a small notification when it's done
-108	Also clean when drive {drive} has less than
-109	GB free (at most once a day)
-110	Auto-clean only removes safe junk: temp files, crash dumps, shader caches and the caches of closed apps. It never empties the Recycle Bin and never touches your own files.
-111	Folders SPX never touches
-112	Nothing inside these folders is cleaned, recycled or offered for deletion - not by auto-clean and not anywhere else in SPX.
-113	Folder SPX must never touch
-114	Add folder...
-115	Remove
-116	Recent auto-cleans
-117	Low space on {drive}
-118	{when:%d %b %Y %H:%M}
-119	{result}: freed {freed} ({files:,} files)
-120	No auto-cleans yet.
-121	Auto-clean is off. Turn it on with the switch.
-122	Auto-clean settings saved.
-123	Save
-124	Cancel
-125	Install SPX to use auto-clean
-126	today
-127	yesterday
-128	{n} days ago
-129	Last: {when}, freed {freed}
-130	Last: {when}
-131	Selected:  {sum}
-132	Press Scan to find junk.
-133	Scanning...
-134	Scanning {name}...
-135	Nothing selected to clean.
-136	\n\nThe Recycle Bin will be emptied forever.
-137	\n\nCookies: you will be signed out of every website (email, shops, social media...).
-138	\n\nHistory: the list of sites you visited is cleared. Bookmarks and passwords stay.
-139	Confirm cleaning
-140	These files will be deleted:\n\n{lines}{extra}\n\nContinue?
-141	Cleaning...
-142	 🧠  RAM cleaner 
-143	🧠  Free up RAM
-144	ℹ️  What is RAM?  It's your PC's short-term memory. Open programs keep what they're working on in RAM because it's much faster than your drive. When it's full, Windows has to use the slower drive instead and your PC feels laggy. Freeing RAM never deletes your files.
-145	Free up RAM asks every program to give back memory it isn't using right now, and clears the memory cache Windows keeps.
-146	Free up RAM asks every program to give back memory it isn't using right now. In Deep clean mode it also clears the memory cache Windows keeps.
-147	Best right before a game or a heavy app. RAM slowly fills up again as you use your PC - that's normal.
-148	What's using your RAM
-149	Program
-150	Processes
-151	RAM
-152	Click a program, then Close program. SPX never closes parts of Windows.
-153	Close program
-154	Refresh
-155	RAM in use:  {used} of {total}   ({pct:.0f}%)
-156	Available: {avail}
-157	     ·     Cached by Windows: {cached}
-158	Clean my PC
-159	Clean my PC in one click?\n\n• Deletes safe junk: temp files, browser and app caches, crash reports and update leftovers (files in use are skipped)\n• Frees up RAM\n\nYour own files and the Recycle Bin are not touched. Programs that are open (like your browser or Steam) are skipped - close them first to clean their caches too.
-160	Cleaning junk and freeing RAM...
-161	Freeing up RAM...
-162	Click a program in the list first.
-163	{name} is part of Windows and keeps your PC running, so SPX won't close it.
-164	That's SPX itself.
-165	Close {name}?\n\nIt uses {ram} of RAM. Save your work in it first.
-166	Force close
-167	{name} didn't close by itself (it may be running in the background).\n\nForce it to close? Anything unsaved in it will be lost.
-168	Closed {name}.
-169	 🚀  Startup 
-170	Programs that start with Windows
-171	Every program here opens by itself when your PC starts, which makes startup slower and uses RAM. Turning one off doesn't uninstall it - you can still open it yourself, and turn it back on here or in Task Manager anytime.
-172	Starts with Windows
-173	For
-174	Click a program, then Turn off or Turn on.
-175	Turn on
-176	Turn off
-177	Yes
-178	No (turned off)
-179	you
-180	all users
-181	Programs that start with Windows  ·  {on} on, {count} off
-182	{name} is already on.
-183	{name} is already off.
-184	{name}: {note}.\n\nTurn it off anyway?
-185	{name} starts for all users, so changing it needs Deep clean mode (the button at the top).
-186	Couldn't change {name}: {e}
-187	{name} will now start with Windows.
-188	{name} will no longer start with Windows.
-189	 📦  Programs 
-190	SPX checks every program: is it safe to uninstall?
-191	Search 
-192	All programs
-193	Safe to uninstall
-194	Careful
-195	Keep
-196	Safe to uninstall - a normal app
-197	Careful - read why first
-198	Keep - your PC or other programs need it
-199	Can I uninstall it?
-200	Last opened
-201	Installed
-202	Select a program
-203	SPX tells you if it's safe to uninstall and why. Microsoft Store apps are listed too. Tip: hold Ctrl to select several programs.
-204	Windows Apps
-205	🗑  Uninstall
-206	Already removed?
-207	{count} programs  ·  {safe_count} safe to uninstall ({safe_total})
-208	{count} programs selected   ·   {size}
-209	SPX will open their uninstallers one after another. 
-210	{n_care} of them are marked Careful - you'll see why before anything starts. 
-211	{count} marked Keep will be skipped.
-212	🗑  Uninstall {count} programs
-213	size unknown
-214	  Note: it's on drive {drive}, so uninstalling it won't free space on {drive2}.
-215	  Last opened: {when} (from Windows' records).
-216	  SPX won't uninstall it. (If you really must, use Windows Apps.)
-217	Publisher: {publisher}
-218	not given
-219	Size measured by SPX
-220	Size as reported by the program
-221	Version {version}
-222	Microsoft Store app
-223	Uninstaller signed by {sig} ✔
-224	Uninstaller signature not valid
-225	Uninstaller not signed
-226	{name}   ·   Already removed?
-227	Its uninstaller and its folder are gone - it was probably deleted by hand, so only its entry in Windows' list of programs is left. SPX can remove that leftover entry (a backup is saved first).
-228	🧹  Remove leftover entry
-229	Checking installed programs...
-230	Some of these are marked Careful:\n\n
-231	\n\nDo you still want to uninstall them?
-232	Uninstall programs
-233	Uninstall these {count} programs ({total})?\n\n
-234	\n\nTheir uninstallers will open one at a time - follow the steps in each. If one asks whether to keep your settings or saves, choose 'keep' if you might use it again.\n\nSPX refreshes the list when they're all done.
-235	Creating a Windows restore point first (can take a minute)...
-236	SPX: before uninstalling {count} programs
-237	Uninstalling {i} of {count}: {name} - follow the steps in its window...
-238	Uninstalling {count} programs...
-239	Remove leftover entry
-240	{name} is still in Windows' list of programs, but its uninstaller and its folder are gone.\n\nRemove the leftover entry from the list?\n\nSPX saves a backup first, so you can put it back with a double-click.
-241	unknown size
-242	{name}\n\n⚠ {why}\n\nDo you still want to uninstall it?
-243	Uninstall
-244	Uninstall {name} ({size})?\n\n
-245	Windows will remove it in the background.\n\n
-246	Its own uninstaller will open - follow the steps there. If it asks whether to keep your settings or saves, choose 'keep' if you might use it again.\n\n
-247	SPX refreshes the list when it's done.
-248	SPX: before uninstalling {name}
-249	Restore point created. 
-250	No new restore point (Windows allows one a day, or System Restore is off). 
-251	Uninstalling {name} - follow the steps in its window...
-252	📦  Installed programs
-253	Which of your apps have a newer version?
-254	Show ignored apps
-255	SPX uses winget, the updater built into Windows: downloads come from the official app catalog and are checked before they install. Nothing is updated until you press Update.
-256	App
-257	You have
-258	New version
-259	Tick the apps to update
-260	Click the box to tick or untick an app. Major updates and system components start unticked.
-261	Check for updates
-262	Ignore this app
-263	⬆  Update
-264	Major update - check before updating
-265	System component
-266	Ignored
-267	Apps with a newer version: {count}
-268	All your apps are up to date
-269	⬆  Update {count} apps
-270	Stop ignoring
-271	Checking which apps have a newer version (can take a minute)...
-272	winget isn't on this PC
-273	App updates
-274	To update apps, SPX uses winget, the updater built into Windows 10 and 11. It's missing on this PC.\n\nGet it free from the Microsoft Store (it's called App Installer), then check again.\n\nOpen the Microsoft Store page?
-275	Couldn't check for app updates: {error}
-276	Couldn't check for app updates:\n\n{error}\n\nCheck your internet connection and try again.
-277	Close these apps first
-278	These apps are open:\n\n{names}\n\nSave your work and close them, then press OK. If an app is still open, its update may close it or fail.
-279	Update these apps now?\n\n{names}\n\nWindows may ask for permission for some of them.
-280	Updating {i} of {count}: {name}...
-281	Updated - restart the PC to finish.
-282	Updated
-283	Updating {count} apps...
-284	Updated: {ok}  ·  Failed: {failed}
-285	Apps updated: {ok}
-286	Apps marked ✖ weren't updated - the reason is in the Note column.
-287	Click ✖ to try again.
-288	Done. Check again any time.
-289	 📄  Big files 
-290	Look in
-291	Browse...
-292	   Bigger than (MB)
-293	Find big files
-294	Also find:
-295	👯  Duplicates
-296	📥  Old installers
-297	📂  Empty folders
-298	Any age
-299	Not changed in 6 months
-300	Not changed in 1 year
-301	Not changed in 2 years
-302	All files
-303	Other
-304	Big files:
-305	Last changed
-306	File
-307	Double-click to see the file in Explorer.
-308	☁  Make online-only
-309	That folder does not exist.
-310	Looking for empty folders in {folder}...
-311	Empty folder
-312	Nothing inside - safe to remove
-313	Found {count} empty folder(s). App folders and anything changed in the last week are left alone.
-314	No empty folders found.
-315	Couldn't find your Downloads folder.
-316	Looking for old installers and archives in Downloads...
-317	Installer
-318	Archive
-319	Already installed? Safe to remove
-320	Unzipped it already? Then remove
-321	Found {count} installer(s) and archive(s) older than 30 days - {total}.
-322	No old installers or archives in Downloads.
-323	Looking for duplicate files in {folder}...
-324	Copy {i} of {count} (#{g})
-325	Oldest copy - keep it
-326	Same file - safe to remove
-327	Found {count} file(s) with copies - {wasted} could be freed.
-328	No duplicate files found (over 1 MB).
-329	Searching {folder} for files over {mb} MB...
-330	Select one or more ☁ OneDrive files first. They're marked \"In OneDrive\" in the list.
-331	Make online-only
-332	Keep {count} file(s) only in OneDrive?\n\n
-333	\n\nNothing is deleted. The files stay in OneDrive and download again when you open them (you need internet then).
-334	{ok} of {count} file(s) are now online-only. Windows frees the space in a few seconds.
-335	Select one or more files in the list first.
-336	OneDrive files
-337	Some of these are in OneDrive. Deleting them would delete them from OneDrive on all your devices too.\n\nTo free the space and keep them, use ☁ Make online-only instead.
-338	These belong to Windows or to installed programs and won't be touched. Uninstall the program instead:\n\n
-339	You selected every copy of a file (group {groups}). Keep at least one copy - untick one of them.
-340	folder(s)
-341	item(s)
-342	file(s)
-343	Move {count} {what} to the Recycle Bin?\n\n
-344	\n\nYou can restore them from the Recycle Bin. Space is freed when you empty it.
-345	Moved {ok} of {count} {what} to the Recycle Bin.
-346	  The rest changed since the search, so they were left alone.
-347	 📊  My stats 
-348	Your SPX - all time
-349	space freed with SPX
-350	Cleanups
-351	Junk files removed
-352	Weekly auto-cleans
-353	Programs uninstalled
-354	Biggest single cleanup
-355	Old Windows removed
-356	Sent to Recycle Bin
-357	Times opened
-358	RAM cleanups
-359	RAM freed
-360	Apps updated
-361	These stats are saved only on this PC.
-362	Using SPX since {date:%d %B %Y}
-363	Start cleaning to collect stats.
-364	 ℹ  About 
-365	Version {app_version}  ·  made by {publisher}
-366	S - Scan: find out what is using your disk and why.
-367	P - Purge: remove caches, temp files and leftovers safely.
-368	X - eXpand: get your free space back.
-369	SPX never deletes Windows or program files, skips files that are in use,
-370	sends your own files to the Recycle Bin and keeps a log of everything it removes.
-371	Open log folder
-372	Forget scan history
-373	SPX remembers folder sizes from your last scan of each drive (on this PC only) to show what grew.\n\nForget them?
-374	Scan history forgotten.
-375	Write your idea or the problem above. Screenshots help!
-376	Your email app should open now.\n\nIf it doesn't, the address {email} is copied: paste it into Gmail, Outlook or any email you use and write to us there. Screenshots help!
-377	💬  Send feedback / report a bug
-378	Uninstall SPX
-379	Remove SPX from this PC?\n\nYour files are not affected.
-380	Tell me when a new version is out
-381	Install updates automatically
-382	Anonymous stats ON - thank you!
-383	Anonymous stats OFF
-384	Help improve SPX by sending anonymous usage stats
-385	Only sent: a random ID, the SPX and Windows version, when SPX is opened, how much space was freed and, if something goes wrong, which part of SPX failed. Never your name, files, folders or programs.
-386	Privacy policy
-387	Terms of use
-388	Open-source licenses
-389	Theme:
-390	Dark
-391	Light
-392	Same as Windows
-393	Theme
-394	SPX needs to restart to change its look. Restart now?
-395	Language:
-396	Language
-397	SPX needs to restart to change its language. Restart now?
-398	Install SPX first (run SPX.exe and choose Install), then turn this on.
-399	Windows didn't allow the change.
-400	Right-click 'Analyse with SPX' is ON. On Windows 11 it's under 'Show more options'.
-401	Right-click 'Analyse with SPX' is OFF.
-402	Add 'Analyse with SPX' when you right-click a folder
-403	Keyboard: Ctrl+1 to Ctrl+9 switch tabs  ·  F5 scan / refresh  ·  Ctrl+F search programs  ·  Delete removes the selected item  ·  Enter opens  ·  Backspace goes up
-404	🔒  Owner login
-405	© {year} {publisher}. All rights reserved.
-406	Help improve SPX?
-407	Can SPX send anonymous usage stats?
-408	You can change this anytime in the About tab.
-409	Updates aren't set up in this version of SPX.
-410	Checking for updates...
-411	Couldn't check for updates: {e}
-412	Downloading SPX {version}...
-413	Downloading SPX {version}...  {got}%
-414	Know someone with a full PC?
-415	SPX just freed {freed}.\n\nIf a friend's PC is full too, SPX is free for them as well. Copy the download link so you can paste it to them?\n\n(SPX only asks this once.)
-416	Link copied - paste it in a message to a friend. Thanks!
-417	Scan finished. Found {total} that can be cleaned.
-418	{more} more is skipped for now - the list says why.
-419	Done! Freed {total} of disk space ({files:,} junk files) and {ram} of RAM.
-420	Done! Freed {total} of disk space ({files:,} junk files).
-421	Not cleaned this time ({size}):
-422	Close those programs, or use Deep clean mode for the ones that need admin, then click Clean my PC again.
-423	Freed {freed} of RAM.
-424	Your RAM was already in good shape - there was almost nothing to free.
-425	 Also cleared {cache_cleared} of Windows' memory cache.
-426	RAM cleaner
-427	Freed {freed} ({deleted:,} files).
-428	 {failed:,} files were in use and were skipped.
-429	Done
-430	earlier today
-431	Since your last scan ({when}): {change}
-432	.  Grew most: 
-433	SPX couldn't look inside {count:,} folder(s) - Windows protects them, so their size is counted as Protected.
-434	SPX couldn't look inside {count:,} folder(s) - Windows protects them.
-435	Deep clean mode can see more.
-436	{used} used
-437	{used} in this folder
-438	  ·  {safe} junk you can delete
-439	  ·  {oldwin} old Windows backup
-440	Done. Double-click a folder to look inside. Colours show what's safe to delete.
-441	  Tip: 'Deep clean mode' also shows inside protected folders.
-442	 {failed:,} in use were skipped.
-443	There is no old Windows backup on this PC anymore.
-444	Old Windows backup  ({size})\nMade on {created:%d %B %Y} by a Windows update.\nWindows deletes it by itself around {auto:%d %B %Y}.\n\n
-445	  • {p}  ({c:,} files, {s})
-446	Personal files found!
-447	⚠ It still contains {n:,} of your personal files:\n{where}\n\nThey will be deleted forever with it. Copy anything you need first.\n\nYes = remove anyway    No = show me the files    Cancel = do nothing
-448	Remove old Windows
-449	✔ No personal files were found inside it.\n\nAfter removing it you can no longer go back to your previous Windows version - only do this if your PC works fine.\n\nWindows will ask for permission. Removing can take a few minutes.\n\nRemove it now?
-450	Removing the old Windows backup - this can take a few minutes...
-451	Cancelled - Windows did not get permission.
-452	Old Windows removed - {size} freed.
-453	The old Windows backup was removed. {size} freed.
-454	The old Windows backup could not be removed.
-455	SPX did not get administrator rights.
-456	Windows refused to remove it.
-457	Old Windows not removed
-458	{reason}\n\nWhat happened:\n{details}\n\nTip: restart your PC and try again.\n\nOpen the full log?
-459	{count} programs. Measuring the ones that don't report a size...
-460	You have the latest version of SPX ({app_version}).
-461	\n\nWhat's new:\n{notes}
-462	Update available
-463	SPX {version} is available (you have {app_version}).{notes}\n\nUpdate now? SPX will restart. Your stats and settings are kept.
-464	SPX {version} is available - About → Check for updates.
-465	Installing the update...
-466	Update failed.
-467	The update couldn't be downloaded.\n\n{data}
-468	Owner area unlocked.
-469	Owner stats loaded.
-470	Owner
-471	{count} programs installed.
-472	✔ {count} of {count2} programs uninstalled ({size}).
-473	 Still installed: 
-474	The {count} programs you uninstalled
-475	{pending} is still installed - if its uninstaller is still open, finish it and press Refresh.
-476	✔ {pending} was uninstalled.
-477	Leftovers found
-478	{name} left {count} folder(s) behind ({total}):\n\n
-479	\n\nSend them to the Recycle Bin? (Settings or saves inside them will be removed too - you can restore them from the Recycle Bin.)
-480	Moved {ok} of {name}'s leftovers to the Recycle Bin.
-481	✔ Healthy
-482	⚠ Warning - back up your files
-483	✖ Failing - back up your files now
-484	Disk health: {word}  ({kind_txt})
-485	Drive {drive} health ({model}): {word}
-486	Next program
-487	{name} still shows as installed.\n\nIf its uninstaller is still open, finish it first.\n\nGo on to the next one ({nxt})?\n\nNo = stop here.
-488	These uninstallers couldn't be started:\n\n
-489	\n\nWindows Apps settings will open - uninstall them from there.
-490	Couldn't start the uninstaller for {name}.
-491	Its uninstaller file is missing:\n{exe}\n\n
-492	The program's folder is gone too, so it was probably deleted by hand. 
-493	What you can do:\n1. Install the program again (same version if you can), then uninstall it normally - this cleans up properly.\n2. Or try Windows Apps settings, which opens now.
-494	Windows couldn't start its uninstaller (it may need permission, or it's damaged).\n\nWhat you can do:\n1. Try again in Deep clean mode.\n2. Or uninstall it from Windows Apps settings, which opens now.
-495	Uninstaller problem
-496	☁ OneDrive
-497	In OneDrive - make it online-only
-498	{total} in {count} files:  
-499	   |   Not changed in a year: {old}
-500	Found {count} big file(s).
-501	Something went wrong. Please try again.
-502	SPX shows what fills your PC and helps you free space safely.\n\n•  Nothing is deleted until you click a button and say yes.\n•  Windows and program files are protected - SPX won't delete them.\n•  Your own files go to the Recycle Bin, so you can get them back.\n•  Everything is checked on this PC. Your files and programs are never sent anywhere.\n\nDeep clean mode (button at the top) asks Windows for administrator rights. You only need it to clean Windows' own temp files and update downloads, and to look inside protected folders.\n\nTip: Ctrl+1 to Ctrl+9 switch tabs, F5 scans the tab you're on.
-503	Analyse again
-504	Your temporary files
-505	Older than 24 h only
-506	Windows temporary files
-507	Older than 24 h, needs admin
-508	Crash dumps & error reports
-509	Leftovers from crashed programs
-510	Google Chrome cache
-511	Close Chrome first
-512	Microsoft Edge cache
-513	Close Edge first
-514	Firefox cache
-515	Close Firefox first
-516	Brave cache
-517	Close Brave first
-518	Opera / Opera GX cache
-519	Close Opera first
-520	Discord cache
-521	Close Discord first
-522	Microsoft Teams cache
-523	Close Teams first
-524	Microsoft Office add-in cache
-525	Downloaded again when needed, close Office first
-526	Adobe media cache
-527	Premiere, After Effects etc. rebuild it (slower once). Projects are never touched
-528	Browser history (Chrome, Edge, Brave, Opera, Vivaldi)
-529	Privacy: the list of sites you visited. Bookmarks and passwords are kept. Close browsers first
-530	Browser cookies (all browsers)
-531	Privacy: signs you OUT of every website. Bookmarks and passwords are kept. Close browsers first
-532	Spotify cache
-533	Also removes songs downloaded for offline listening
-534	Steam web cache
-535	Store pages cache, close Steam first
-536	Roblox old updates & logs
-537	Old update downloads, close Roblox first
-538	Epic Games Launcher cache
-539	Store pages cache, close Epic first
-540	VS Code cache
-541	Close VS Code first
-542	Graphics shader cache
-543	Rebuilt automatically, games may load slower once
-544	Developer caches (pip, npm)
-545	Downloaded again when needed
-546	Windows Update downloads
-547	Already installed updates, needs admin
-548	Old Windows log files
-549	Older than 7 days, needs admin
-550	Recycle Bin
-551	Deleted forever - check it first!
-552	Needs admin
-553	{running} is running - close it
-554	System
-555	No - Windows needs it
-556	Uninstall it instead
-557	Game
-558	Uninstall from its launcher
-559	App data
-560	Only if the app is gone
-561	Junk / cache
-562	Yes - safe to delete
-563	Probably cache
-564	Likely - to Recycle Bin
-565	Old Windows
-566	Yes - with Disk Cleanup
-567	Yes - empty it
-568	Your files
-569	You decide
-570	Check what it is first
-571	Use Deep clean mode to see
-572	This is NOT your current Windows - that one is C:\\Windows. Windows.old is a backup copy of your previous Windows, made during a big update so you can go back to it. Everything inside it (even System32) is part of that old copy. If your PC works fine, SPX can remove it for you - it first checks that none of your personal files are inside. After removing it you can no longer roll back to the old version. Windows also removes it by itself after about 10 days.
-573	Installed programs on this drive. Remove them from the Programs tab, never by deleting files.
-574	Your Steam games on this drive. Uninstall them from Steam to free space.
-575	Virtual memory. Windows manages its size automatically.
-576	Hibernation file. You can free it by turning hibernation off: run 'powercfg /h off' in an admin terminal.
-577	Windows startup / memory file.
-578	Your Windows user profile settings.
-579	Files you deleted earlier. Empty the Recycle Bin to free this space.
-580	Temporary files of a Windows update in progress. Disk Cleanup removes them when done.
-581	Temporary or cache files. Apps and Windows rebuild them when needed.
-582	Temporary Windows files. Safe to delete (needs admin).
-583	Windows Installer cache. Needed to repair or uninstall programs - don't delete.
-584	System Restore points. You can shrink them in Windows: System Properties → System Protection → Configure.
-585	Part of Windows. Deleting it can break your PC.
-586	Windows data shared by all users.
-587	Steam shader cache. Rebuilt automatically when you play.
-588	Unfinished Steam downloads. Safe if no download is running in Steam right now.
-589	Steam game. Uninstall it from Steam (right-click the game → Manage → Uninstall).
-590	Game. Uninstall it from its launcher or from the Programs tab.
-591	Microsoft Store apps. Remove them in Windows Settings → Apps.
-592	Installed program. Remove it from the Programs tab, never by deleting files.
-593	Looks like an app's cache or temp folder (guessed from its name). Usually safe, so SPX sends it to the Recycle Bin - you can restore it if the app misbehaves.
-594	Data shared by programs. Delete only leftovers of programs you uninstalled.
-595	Every user's personal files and app data. Double-click to see what's inside.
-596	Shared Windows user folder.
-597	A user's personal folder.
-598	Data of Microsoft Store apps. Remove the app in Settings → Apps instead.
-599	Settings and data of your apps (saves, logins, chats). Delete only leftovers of apps you've uninstalled.
-600	Downloads. Old installers (.exe/.msi) and archives here are usually safe to delete.
-601	OneDrive. Files here may also be in the cloud - deleting syncs everywhere.
-602	Your personal files. Only you know if you still need them.
-603	Settings folder of a program or tool.
-604	Inside your user folder. Probably yours - check before deleting.
-605	Your main drive.
-606	Not a standard Windows folder. Check what it is before deleting.
-607	Measuring {root} ... {count:,} files, {running} so far
-608	Videos
-609	Pictures
-610	Music & audio
-611	Archives & disk images
-612	Installers
-613	Documents
-614	Comparing files... {n:,}/{count:,}
-615	This program still looks installed, so SPX won't remove its entry.
-616	SPX couldn't save a backup of the entry first, so nothing was changed.
-617	Windows needs administrator rights for this one. Use Deep clean mode and try again.
-618	Windows didn't allow it ({x}).
-619	Removed. A backup was saved:\n{backup}\n\nDouble-click that file to put the entry back.
-620	This app
-621	A normal app. Uninstalling it won't touch your own files (documents, photos, videos), and you can download it again anytime.
-622	Shared building block that many programs and games need to start. Tiny - removing it saves almost nothing and can stop your apps from opening.
-623	Shared building block (.NET) that many programs need. Removing it can stop them from opening.
-624	Graphics building block games need.
-625	Windows part many apps use to show their windows. Windows reinstalls it anyway.
-626	Part of Windows - Windows and other apps rely on it.
-627	Tool from your PC's manufacturer. Usually safe, but special keys (volume, brightness, fan) or updates for your PC may stop working.
-628	Driver or Windows component: it lets Windows talk to your hardware (sound, Wi-Fi, USB, chipset, screen...). Uninstalling it can make that hardware stop working.
-629	Security software. If you remove it, make sure Windows Security (Defender) turns on afterwards.
-630	⚠ Uninstalling Steam also deletes ALL your Steam games. To free space, uninstall single games inside Steam instead (right-click game → Manage → Uninstall).
-631	Your Epic games need it to start. Uninstall single games inside the launcher instead.
-632	Epic games and some other games need it to log in and play online. Remove it only if you have no Epic games.
-633	Game launcher - games installed through it may stop working or be removed with it.
-634	Java. Some programs and games (for example Minecraft launchers) need it. Remove it only if nothing you use needs Java.
-635	Programming / developer tool. If you code, or an app you use needs it, keep it. Projects and virtual machines that depend on it will stop working.
-636	Small shared part that some games or audio apps need. Not worth removing unless you know it's unused.
-637	Syncs your files with the cloud. Your files stay online, but this PC stops syncing them.
-638	Microsoft Office (Word, Excel, Teams...). You need your Microsoft account to install it again.
-639	Keeps its main program updated. Remove it only with that program.
-640	This is SPX. To remove it, use the About tab → Uninstall SPX.
-641	Part of Windows - you need it to install apps, stay protected or get help.
-642	Made by your hardware's manufacturer - it controls a driver or device in your PC.
-643	A Microsoft Store app that came with Windows. Remove it only if you never use it - you can get it back free from the Microsoft Store.
-644	A Microsoft Store app. You can install it again from the Microsoft Store anytime.
-645	Steam game. Uninstalling goes through Steam, and you can download it again from your Steam library anytime. Saves are usually kept in Steam Cloud.
-646	Made by your hardware's manufacturer - probably a driver your PC needs.
-647	Today
-648	Yesterday
-649	1 month ago
-650	{n} months ago
-651	1+ year ago
-652	{n}+ years ago
-653	The download was incomplete. Please try again later.
-654	The downloaded update didn't pass SPX's safety check, so it was not installed. Please try again later.
-655	SPX could not be updated because it is still running. Close SPX and run the update again.
-656	SPX updated
-657	SPX was updated to version {version}.
-658	SPX update available
-659	SPX {version} is ready. Open SPX to update - it takes a few seconds.
-660	The app is open. Close it and try again.
-661	A file of the app is in use. Close the app and try again.
-662	Another install is running. Try again when it has finished.
-663	The disk is full.
-664	No internet connection.
-665	Restart the PC first, then try again.
-666	Cancelled.
-667	Blocked by your organisation's policy.
-668	The download didn't match what was expected, so it wasn't installed (safety check).
-669	No update for this app on this PC (it may need the app maker's own updater).
-670	The app maker's terms must be accepted - update it from the app itself.
-671	Needs administrator permission, which was refused.
-672	winget stopped with code {code}
-673	It took too long and was stopped.
-674	Something went wrong (code {code}).
-675	Skipped - the PC was on battery (tries again tomorrow)
-676	Skipped - you were using the PC (tries again tomorrow)
-677	Weekly clean
-678	SPX auto-clean
-679	Freed {total} of junk ({files:,} files).
-680	SPX has been removed.
-681	Update the installed SPX to this version?
-682	Install SPX on this PC?\n\nThis adds SPX to your Start menu and Desktop.\nChoose 'No' to just run it once without installing.
-683	SPX is still open, so it can't be updated yet.\n\nClose the SPX window (also check the taskbar), then press Retry.
-684	Installation failed:\n{e}
-685	This is SPX
-686	Part of Windows - keep it running
-687	Every open tab uses RAM - close the tabs you don't need
-688	Close it if you're not using it right now
-689	Windows Security - keep it on
-690	Sound driver - keep it on
-691	Graphics driver - keep it on
-692	Keyboard input - keep it on
-693	Touchpad driver - keep it on
-694	Turn off to start Windows faster - you can still open it yourself
-695	Turned off - it won't start with Windows
+71	Remove old Windows
+72	Windows' own storage settings open now. Open Temporary files there and remove the previous Windows installation.\n\nAfter that you can no longer go back to your previous Windows version.
+73	Checking the old Windows backup for personal files...
+74	Empty Recycle Bin
+75	Delete everything in the Recycle Bin forever?
+76	Delete junk
+77	Delete the contents of\n{path}\n\n({values})\n{why}\n\nFiles in use or changed in the last 24 hours are kept.
+78	Deleting {path}...
+79	Deleting
+80	Protected
+81	SPX doesn't remove Windows, program or main user folders.
+82	\n\n⚠ This is app data. Only remove it if the app is uninstalled, or you may lose its settings, saves or logins.
+83	\n\n⚠ SPX doesn't know what this is. Make sure you don't need it.
+84	\n\nClose the app it belongs to first.
+85	Send to Recycle Bin
+86	Move this to the Recycle Bin?\n\n{path}\n({values}){warn}\n\nYou can restore it from the Recycle Bin. Space is freed when you empty it.
+87	Moved {path} to the Recycle Bin ({size}). Empty the Recycle Bin to free the space.
+88	Couldn't move it - some files may be in use.
+89	Find out exactly what fills drive {drive} - and what you can safely delete.
+90	Press 'Analyse drive {drive}' to start. Double-click a folder to look inside it.
+91	Press 'Analyse' to start. Double-click a folder to look inside it.
+92	 🧹  Junk cleaner 
+93	Caches, temp files and leftovers - safe to remove. Click a row to tick or untick it.
+94	Category
+95	Files
+96	Note
+97	Auto-clean every week
+98	🧹  Clean selected
+99	Scan
+100	Could not change the weekly clean:\n{msg}
+101	Weekly auto-clean on
+102	Once a week SPX will quietly clean temp files, crash dumps, shader caches and the caches of closed apps.\n\nIt never empties the Recycle Bin and never touches your own files.
+103	Weekly auto-clean is ON
+104	Weekly auto-clean is OFF
+105	Auto-clean settings
+106	When SPX may clean by itself
+107	Only when the PC is plugged in (not on battery)
+108	Only when I haven't used the PC for 10 minutes
+109	Show a small notification when it's done
+110	Also clean when drive {drive} has less than
+111	GB free (at most once a day)
+112	Auto-clean only removes safe junk: temp files, crash dumps, shader caches and the caches of closed apps. It never empties the Recycle Bin and never touches your own files.
+113	Folders SPX never touches
+114	Nothing inside these folders is cleaned, recycled or offered for deletion - not by auto-clean and not anywhere else in SPX.
+115	Folder SPX must never touch
+116	Add folder...
+117	Remove
+118	Recent auto-cleans
+119	Low space on {drive}
+120	{when:%d %b %Y %H:%M}
+121	{result}: freed {freed} ({files:,} files)
+122	No auto-cleans yet.
+123	Auto-clean is off. Turn it on with the switch.
+124	Couldn't save - the settings file is in use. Please try again in a moment.
+125	Auto-clean settings saved.
+126	Save
+127	Cancel
+128	Install SPX to use auto-clean
+129	today
+130	yesterday
+131	{n} days ago
+132	Last: {when}, freed {freed}
+133	Last: {when}
+134	Selected:  {sum}
+135	Press Scan to find junk.
+136	Scanning...
+137	Scanning {name}...
+138	Nothing selected to clean.
+139	\n\nThe Recycle Bin will be emptied forever.
+140	\n\nCookies: you will be signed out of every website (email, shops, social media...).
+141	\n\nHistory: the list of sites you visited is cleared. Bookmarks and passwords stay.
+142	Confirm cleaning
+143	These files will be deleted:\n\n{lines}{extra}\n\nContinue?
+144	Cleaning...
+145	 🧠  RAM cleaner 
+146	🧠  Free up RAM
+147	ℹ️  What is RAM?  It's your PC's short-term memory. Open programs keep what they're working on in RAM because it's much faster than your drive. When it's full, Windows has to use the slower drive instead and your PC feels laggy. Freeing RAM never deletes your files.
+148	Free up RAM asks every program to give back memory it isn't using right now, and clears the memory cache Windows keeps.
+149	Free up RAM asks every program to give back memory it isn't using right now.
+150	Free up RAM asks every program to give back memory it isn't using right now. In Deep clean mode it also clears the memory cache Windows keeps.
+151	Best right before a game or a heavy app. RAM slowly fills up again as you use your PC - that's normal.
+152	What's using your RAM
+153	Program
+154	Processes
+155	RAM
+156	Click a program, then Close program. SPX never closes parts of Windows.
+157	Close program
+158	Refresh
+159	RAM in use:  {used} of {total}   ({pct:.0f}%)
+160	Available: {avail}
+161	     ·     Cached by Windows: {cached}
+162	Clean my PC
+163	Clean my PC in one click?\n\n• Deletes safe junk: temp files, browser and app caches, crash reports and update leftovers (files in use are skipped)\n• Frees up RAM\n\nYour own files and the Recycle Bin are not touched. Programs that are open (like your browser or Steam) are skipped - close them first to clean their caches too.
+164	Cleaning junk and freeing RAM...
+165	Freeing up RAM...
+166	Click a program in the list first.
+167	{name} is part of Windows and keeps your PC running, so SPX won't close it.
+168	That's SPX itself.
+169	Close {name}?\n\nIt uses {ram} of RAM. Save your work in it first.
+170	Force close
+171	{name} didn't close by itself (it may be running in the background).\n\nForce it to close? Anything unsaved in it will be lost.
+172	Closed {name}.
+173	 🚀  Startup 
+174	Programs that start with Windows
+175	Every program here opens by itself when your PC starts, which makes startup slower and uses RAM. Turning one off doesn't uninstall it - you can still open it yourself, and turn it back on here or in Task Manager anytime.
+176	Starts with Windows
+177	For
+178	Click a program, then Turn off or Turn on.
+179	Turn on
+180	Turn off
+181	Yes
+182	No (turned off)
+183	you
+184	all users
+185	Programs that start with Windows  ·  {on} on, {count} off
+186	{name} is already on.
+187	{name} is already off.
+188	{name}: {note}.\n\nTurn it off anyway?
+189	Windows' own Startup settings open now. Turn {name} on or off there.
+190	{name} starts for all users, so changing it needs Deep clean mode (the button at the top).
+191	Couldn't change {name}: {e}
+192	{name} will now start with Windows.
+193	{name} will no longer start with Windows.
+194	 📦  Programs 
+195	SPX checks every program: is it safe to uninstall?
+196	Search 
+197	All programs
+198	Safe to uninstall
+199	Careful
+200	Keep
+201	Safe to uninstall - a normal app
+202	Careful - read why first
+203	Keep - your PC or other programs need it
+204	Can I uninstall it?
+205	Last opened
+206	Installed
+207	Select a program
+208	SPX tells you if it's safe to uninstall and why. Microsoft Store apps are listed too. Tip: hold Ctrl to select several programs.
+209	Windows Apps
+210	🗑  Uninstall
+211	Already removed?
+212	{count} programs  ·  {safe_count} safe to uninstall ({safe_total})
+213	{count} programs selected   ·   {size}
+214	SPX will open their uninstallers one after another. 
+215	{n_care} of them are marked Careful - you'll see why before anything starts. 
+216	{count} marked Keep will be skipped.
+217	🗑  Uninstall {count} programs
+218	size unknown
+219	  Note: it's on drive {drive}, so uninstalling it won't free space on {drive2}.
+220	  Last opened: {when} (from Windows' records).
+221	  SPX won't uninstall it. (If you really must, use Windows Apps.)
+222	Publisher: {publisher}
+223	not given
+224	Size measured by SPX
+225	Size as reported by the program
+226	Version {version}
+227	Microsoft Store app
+228	Uninstaller signed by {sig} ✔
+229	Uninstaller signature not valid
+230	Uninstaller not signed
+231	{name}   ·   Already removed?
+232	Its uninstaller and its folder are gone - it was probably deleted by hand, so only its entry in Windows' list of programs is left. SPX can remove that leftover entry (a backup is saved first).
+233	🧹  Remove leftover entry
+234	Checking installed programs...
+235	Some of these are marked Careful:\n\n
+236	\n\nDo you still want to uninstall them?
+237	Uninstall programs
+238	Uninstall these {count} programs ({total})?\n\n
+239	\n\nTheir uninstallers will open one at a time - follow the steps in each. If one asks whether to keep your settings or saves, choose 'keep' if you might use it again.\n\nSPX refreshes the list when they're all done.
+240	Creating a Windows restore point first (can take a minute)...
+241	SPX: before uninstalling {count} programs
+242	Uninstalling {i} of {count}: {name} - follow the steps in its window...
+243	Uninstalling {count} programs...
+244	Remove leftover entry
+245	{name} is still in Windows' list of programs, but its uninstaller and its folder are gone.\n\nRemove the leftover entry from the list?\n\nSPX saves a backup first, so you can put it back with a double-click.
+246	unknown size
+247	{name}\n\n⚠ {why}\n\nDo you still want to uninstall it?
+248	Uninstall
+249	Uninstall {name} ({size})?\n\n
+250	Windows will remove it in the background.\n\n
+251	Its own uninstaller will open - follow the steps there. If it asks whether to keep your settings or saves, choose 'keep' if you might use it again.\n\n
+252	SPX refreshes the list when it's done.
+253	SPX: before uninstalling {name}
+254	Restore point created. 
+255	No new restore point (Windows allows one a day, or System Restore is off). 
+256	Uninstalling {name} - follow the steps in its window...
+257	📦  Installed programs
+258	Which of your apps have a newer version?
+259	Show ignored apps
+260	SPX uses winget, the updater built into Windows: downloads come from the official app catalog and are checked before they install. Nothing is updated until you press Update.
+261	App
+262	You have
+263	New version
+264	Tick the apps to update
+265	Click the box to tick or untick an app. Major updates and system components start unticked.
+266	Check for updates
+267	Ignore this app
+268	⬆  Update
+269	Major update - check before updating
+270	System component
+271	Ignored
+272	Apps with a newer version: {count}
+273	All your apps are up to date
+274	⬆  Update {count} apps
+275	Stop ignoring
+276	Checking which apps have a newer version (can take a minute)...
+277	winget isn't on this PC
+278	App updates
+279	To update apps, SPX uses winget, the updater built into Windows 10 and 11. It's missing on this PC.\n\nGet it free from the Microsoft Store (it's called App Installer), then check again.\n\nOpen the Microsoft Store page?
+280	Couldn't check for app updates: {error}
+281	Couldn't check for app updates:\n\n{error}\n\nCheck your internet connection and try again.
+282	Close these apps first
+283	These apps are open:\n\n{names}\n\nSave your work and close them, then press OK. If an app is still open, its update may close it or fail.
+284	Update these apps now?\n\n{names}\n\nWindows may ask for permission for some of them.
+285	Updating {i} of {count}: {name}...
+286	Updated - restart the PC to finish.
+287	Updated
+288	Updating {count} apps...
+289	Updated: {ok}  ·  Failed: {failed}
+290	Apps updated: {ok}
+291	Apps marked ✖ weren't updated - the reason is in the Note column.
+292	Click ✖ to try again.
+293	Done. Check again any time.
+294	 📄  Big files 
+295	Look in
+296	Browse...
+297	   Bigger than (MB)
+298	Find big files
+299	Also find:
+300	👯  Duplicates
+301	📥  Old installers
+302	📂  Empty folders
+303	Any age
+304	Not changed in 6 months
+305	Not changed in 1 year
+306	Not changed in 2 years
+307	All files
+308	Other
+309	Big files:
+310	Last changed
+311	File
+312	Double-click to see the file in Explorer.
+313	☁  Make online-only
+314	That folder does not exist.
+315	Looking for empty folders in {folder}...
+316	Empty folder
+317	Nothing inside - safe to remove
+318	Found {count} empty folder(s). App folders and anything changed in the last week are left alone.
+319	No empty folders found.
+320	Couldn't find your Downloads folder.
+321	Looking for old installers and archives in Downloads...
+322	Installer
+323	Archive
+324	Already installed? Safe to remove
+325	Unzipped it already? Then remove
+326	Found {count} installer(s) and archive(s) older than 30 days - {total}.
+327	No old installers or archives in Downloads.
+328	Looking for duplicate files in {folder}...
+329	Copy {i} of {count} (#{g})
+330	Oldest copy - keep it
+331	Same file - safe to remove
+332	Found {count} file(s) with copies - {wasted} could be freed.
+333	No duplicate files found (over 1 MB).
+334	Searching {folder} for files over {mb} MB...
+335	Select one or more ☁ OneDrive files first. They're marked \"In OneDrive\" in the list.
+336	Make online-only
+337	Keep {count} file(s) only in OneDrive?\n\n
+338	\n\nNothing is deleted. The files stay in OneDrive and download again when you open them (you need internet then).
+339	{ok} of {count} file(s) are now online-only. Windows frees the space in a few seconds.
+340	Select one or more files in the list first.
+341	OneDrive files
+342	Some of these are in OneDrive. Deleting them would delete them from OneDrive on all your devices too.\n\nTo free the space and keep them, use ☁ Make online-only instead.
+343	These belong to Windows or to installed programs and won't be touched. Uninstall the program instead:\n\n
+344	You selected every copy of a file (group {groups}). Keep at least one copy - untick one of them.
+345	folder(s)
+346	item(s)
+347	file(s)
+348	Move {count} {what} to the Recycle Bin?\n\n
+349	\n\nYou can restore them from the Recycle Bin. Space is freed when you empty it.
+350	Moved {ok} of {count} {what} to the Recycle Bin.
+351	  The rest changed since the search, so they were left alone.
+352	 📊  My stats 
+353	Your SPX - all time
+354	space freed with SPX
+355	Cleanups
+356	Junk files removed
+357	Weekly auto-cleans
+358	Programs uninstalled
+359	Biggest single cleanup
+360	Old Windows removed
+361	Sent to Recycle Bin
+362	Times opened
+363	RAM cleanups
+364	RAM freed
+365	Apps updated
+366	These stats are saved only on this PC.
+367	Using SPX since {date:%d %B %Y}
+368	Start cleaning to collect stats.
+369	 ℹ  About 
+370	Version {app_version}  ·  made by {publisher}
+371	S - Scan: find out what is using your disk and why.
+372	P - Purge: remove caches, temp files and leftovers safely.
+373	X - eXpand: get your free space back.
+374	SPX never deletes Windows or program files, skips files that are in use,
+375	sends your own files to the Recycle Bin and keeps a log of everything it removes.
+376	Open log folder
+377	Forget scan history
+378	SPX remembers folder sizes from your last scan of each drive (on this PC only) to show what grew.\n\nForget them?
+379	Scan history forgotten.
+380	Write your idea or the problem above. Screenshots help!
+381	Your email app should open now.\n\nIf it doesn't, the address {email} is copied: paste it into Gmail, Outlook or any email you use and write to us there. Screenshots help!
+382	💬  Send feedback / report a bug
+383	Uninstall SPX
+384	Remove SPX from this PC?\n\nYour files are not affected.
+385	Tell me when a new version is out
+386	Install updates automatically
+387	Anonymous stats ON - thank you!
+388	Anonymous stats OFF
+389	Help improve SPX by sending anonymous usage stats
+390	Only sent: a random ID, the SPX and Windows version, when SPX is opened, how much space was freed and, if something goes wrong, which part of SPX failed. Never your name, files, folders or programs.
+391	Privacy policy
+392	Terms of use
+393	Open-source licenses
+394	Theme:
+395	Dark
+396	Light
+397	Same as Windows
+398	Theme
+399	SPX needs to restart to change its look. Restart now?
+400	Language:
+401	Language
+402	SPX needs to restart to change its language. Restart now?
+403	Install SPX first (run SPX.exe and choose Install), then turn this on.
+404	Windows didn't allow the change.
+405	Right-click 'Analyse with SPX' is ON. On Windows 11 it's under 'Show more options'.
+406	Right-click 'Analyse with SPX' is OFF.
+407	Add 'Analyse with SPX' when you right-click a folder
+408	Keyboard: Ctrl+1 to Ctrl+9 switch tabs  ·  F5 scan / refresh  ·  Ctrl+F search programs  ·  Delete removes the selected item  ·  Enter opens  ·  Backspace goes up
+409	🔒  Owner login
+410	© {year} {publisher}. All rights reserved.
+411	Help improve SPX?
+412	Can SPX send anonymous usage stats?
+413	You can change this anytime in the About tab.
+414	Updates aren't set up in this version of SPX.
+415	Checking for updates...
+416	Couldn't check for updates: {e}
+417	Downloading SPX {version}...
+418	Downloading SPX {version}...  {got}%
+419	Know someone with a full PC?
+420	SPX just freed {freed}.\n\nIf a friend's PC is full too, SPX is free for them as well. Copy the download link so you can paste it to them?\n\n(SPX only asks this once.)
+421	Link copied - paste it in a message to a friend. Thanks!
+422	Scan finished. Found {total} that can be cleaned.
+423	{more} more is skipped for now - the list says why.
+424	Done! Freed {total} of disk space ({files:,} junk files) and {ram} of RAM.
+425	Done! Freed {total} of disk space ({files:,} junk files).
+426	Not cleaned this time ({size}):
+427	Close those programs, then click Clean my PC again.
+428	Close those programs, or use Deep clean mode for the ones that need admin, then click Clean my PC again.
+429	Freed {freed} of RAM.
+430	Your RAM was already in good shape - there was almost nothing to free.
+431	 Also cleared {cache_cleared} of Windows' memory cache.
+432	RAM cleaner
+433	Freed {freed} ({deleted:,} files).
+434	 {failed:,} files were in use and were skipped.
+435	Done
+436	earlier today
+437	Since your last scan ({when}): {change}
+438	.  Grew most: 
+439	SPX couldn't look inside {count:,} folder(s) - Windows protects them, so their size is counted as Protected.
+440	SPX couldn't look inside {count:,} folder(s) - Windows protects them.
+441	Deep clean mode can see more.
+442	{used} used
+443	{used} in this folder
+444	  ·  {safe} junk you can delete
+445	  ·  {oldwin} old Windows backup
+446	Done. Double-click a folder to look inside. Colours show what's safe to delete.
+447	  Tip: 'Deep clean mode' also shows inside protected folders.
+448	 {failed:,} in use were skipped.
+449	There is no old Windows backup on this PC anymore.
+450	Old Windows backup  ({size})\nMade on {created:%d %B %Y} by a Windows update.\nWindows deletes it by itself around {auto:%d %B %Y}.\n\n
+451	  • {p}  ({c:,} files, {s})
+452	Personal files found!
+453	⚠ It still contains {n:,} of your personal files:\n{where}\n\nThey will be deleted forever with it. Copy anything you need first.\n\nYes = remove anyway    No = show me the files    Cancel = do nothing
+454	✔ No personal files were found inside it.\n\nAfter removing it you can no longer go back to your previous Windows version - only do this if your PC works fine.\n\nWindows will ask for permission. Removing can take a few minutes.\n\nRemove it now?
+455	Removing the old Windows backup - this can take a few minutes...
+456	Cancelled - Windows did not get permission.
+457	Old Windows removed - {size} freed.
+458	The old Windows backup was removed. {size} freed.
+459	The old Windows backup could not be removed.
+460	SPX did not get administrator rights.
+461	Windows refused to remove it.
+462	Old Windows not removed
+463	{reason}\n\nWhat happened:\n{details}\n\nTip: restart your PC and try again.\n\nOpen the full log?
+464	{count} programs. Measuring the ones that don't report a size...
+465	You have the latest version of SPX ({app_version}).
+466	\n\nWhat's new:\n{notes}
+467	Update available
+468	SPX {version} is available (you have {app_version}).{notes}\n\nUpdate now? SPX will restart. Your stats and settings are kept.
+469	SPX {version} is available - About → Check for updates.
+470	Installing the update...
+471	Update failed.
+472	The update couldn't be downloaded.\n\n{data}
+473	Owner area unlocked.
+474	Owner stats loaded.
+475	Owner
+476	{count} programs installed.
+477	✔ {count} of {count2} programs uninstalled ({size}).
+478	 Still installed: 
+479	The {count} programs you uninstalled
+480	{pending} is still installed - if its uninstaller is still open, finish it and press Refresh.
+481	✔ {pending} was uninstalled.
+482	Leftovers found
+483	{name} left {count} folder(s) behind ({total}):\n\n
+484	\n\nSend them to the Recycle Bin? (Settings or saves inside them will be removed too - you can restore them from the Recycle Bin.)
+485	Moved {ok} of {name}'s leftovers to the Recycle Bin.
+486	✔ Healthy
+487	⚠ Warning - back up your files
+488	✖ Failing - back up your files now
+489	Disk health: {word}  ({kind_txt})
+490	Drive {drive} health ({model}): {word}
+491	Next program
+492	{name} still shows as installed.\n\nIf its uninstaller is still open, finish it first.\n\nGo on to the next one ({nxt})?\n\nNo = stop here.
+493	These uninstallers couldn't be started:\n\n
+494	\n\nWindows Apps settings will open - uninstall them from there.
+495	Couldn't start the uninstaller for {name}.
+496	Its uninstaller file is missing:\n{exe}\n\n
+497	The program's folder is gone too, so it was probably deleted by hand. 
+498	What you can do:\n1. Install the program again (same version if you can), then uninstall it normally - this cleans up properly.\n2. Or try Windows Apps settings, which opens now.
+499	Windows couldn't start its uninstaller (it may need permission, or it's damaged).\n\nYou can uninstall it from Windows Apps settings, which opens now.
+500	Windows couldn't start its uninstaller (it may need permission, or it's damaged).\n\nWhat you can do:\n1. Try again in Deep clean mode.\n2. Or uninstall it from Windows Apps settings, which opens now.
+501	Uninstaller problem
+502	☁ OneDrive
+503	In OneDrive - make it online-only
+504	{total} in {count} files:  
+505	   |   Not changed in a year: {old}
+506	Found {count} big file(s).
+507	Something went wrong. Please try again.
+508	SPX shows what fills your PC and helps you free space safely.\n\n•  Nothing is deleted until you click a button and say yes.\n•  Windows and program files are protected - SPX won't delete them.\n•  Your own files go to the Recycle Bin, so you can get them back.\n•  Everything is checked on this PC. Your files and programs are never sent anywhere.\n\nTip: Ctrl+1 to Ctrl+9 switch tabs, F5 scans the tab you're on.
+509	SPX shows what fills your PC and helps you free space safely.\n\n•  Nothing is deleted until you click a button and say yes.\n•  Windows and program files are protected - SPX won't delete them.\n•  Your own files go to the Recycle Bin, so you can get them back.\n•  Everything is checked on this PC. Your files and programs are never sent anywhere.\n\nDeep clean mode (button at the top) asks Windows for administrator rights. You only need it to clean Windows' own temp files and update downloads, and to look inside protected folders.\n\nTip: Ctrl+1 to Ctrl+9 switch tabs, F5 scans the tab you're on.
+510	Analyse again
+511	Your temporary files
+512	Older than 24 h only
+513	Windows temporary files
+514	Older than 24 h, needs admin
+515	Crash dumps & error reports
+516	Leftovers from crashed programs
+517	Google Chrome cache
+518	Close Chrome first
+519	Microsoft Edge cache
+520	Close Edge first
+521	Firefox cache
+522	Close Firefox first
+523	Brave cache
+524	Close Brave first
+525	Opera / Opera GX cache
+526	Close Opera first
+527	Discord cache
+528	Close Discord first
+529	Microsoft Teams cache
+530	Close Teams first
+531	Microsoft Office add-in cache
+532	Downloaded again when needed, close Office first
+533	Adobe media cache
+534	Premiere, After Effects etc. rebuild it (slower once). Projects are never touched
+535	Browser history (Chrome, Edge, Brave, Opera, Vivaldi)
+536	Privacy: the list of sites you visited. Bookmarks and passwords are kept. Close browsers first
+537	Browser cookies (all browsers)
+538	Privacy: signs you OUT of every website. Bookmarks and passwords are kept. Close browsers first
+539	Spotify cache
+540	Also removes songs downloaded for offline listening
+541	Steam web cache
+542	Store pages cache, close Steam first
+543	Roblox old updates & logs
+544	Old update downloads, close Roblox first
+545	Epic Games Launcher cache
+546	Store pages cache, close Epic first
+547	VS Code cache
+548	Close VS Code first
+549	Graphics shader cache
+550	Rebuilt automatically, games may load slower once
+551	Developer caches (pip, npm)
+552	Downloaded again when needed
+553	Windows Update downloads
+554	Already installed updates, needs admin
+555	Old Windows log files
+556	Older than 7 days, needs admin
+557	Recycle Bin
+558	Deleted forever - check it first!
+559	Needs admin
+560	{running} is running - close it
+561	System
+562	No - Windows needs it
+563	Uninstall it instead
+564	Game
+565	Uninstall from its launcher
+566	App data
+567	Only if the app is gone
+568	Junk / cache
+569	Yes - safe to delete
+570	Probably cache
+571	Likely - to Recycle Bin
+572	Old Windows
+573	Yes - with Disk Cleanup
+574	Yes - empty it
+575	Your files
+576	You decide
+577	Check what it is first
+578	Use Deep clean mode to see
+579	This is NOT your current Windows - that one is C:\\Windows. Windows.old is a backup copy of your previous Windows, made during a big update so you can go back to it. Everything inside it (even System32) is part of that old copy. If your PC works fine, SPX can remove it for you - it first checks that none of your personal files are inside. After removing it you can no longer roll back to the old version. Windows also removes it by itself after about 10 days.
+580	This is NOT your current Windows - that one is C:\\Windows. Windows.old is a backup copy of your previous Windows, made during a big update so you can go back to it. If your PC works fine, you can remove it in Windows' storage settings: the button below opens them. Windows also removes it by itself after about 10 days.
+581	Only Windows can open it
+582	Installed programs on this drive. Remove them from the Programs tab, never by deleting files.
+583	Your Steam games on this drive. Uninstall them from Steam to free space.
+584	Virtual memory. Windows manages its size automatically.
+585	Hibernation file. You can free it by turning hibernation off: run 'powercfg /h off' in an admin terminal.
+586	Windows startup / memory file.
+587	Your Windows user profile settings.
+588	Files you deleted earlier. Empty the Recycle Bin to free this space.
+589	Temporary files of a Windows update in progress. Disk Cleanup removes them when done.
+590	Temporary or cache files. Apps and Windows rebuild them when needed.
+591	Temporary Windows files. You can clean them in Windows' storage settings.
+592	Temporary Windows files. Safe to delete (needs admin).
+593	Windows Installer cache. Needed to repair or uninstall programs - don't delete.
+594	System Restore points. You can shrink them in Windows: System Properties → System Protection → Configure.
+595	Part of Windows. Deleting it can break your PC.
+596	Windows data shared by all users.
+597	Steam shader cache. Rebuilt automatically when you play.
+598	Unfinished Steam downloads. Safe if no download is running in Steam right now.
+599	Steam game. Uninstall it from Steam (right-click the game → Manage → Uninstall).
+600	Game. Uninstall it from its launcher or from the Programs tab.
+601	Microsoft Store apps. Remove them in Windows Settings → Apps.
+602	Installed program. Remove it from the Programs tab, never by deleting files.
+603	Looks like an app's cache or temp folder (guessed from its name). Usually safe, so SPX sends it to the Recycle Bin - you can restore it if the app misbehaves.
+604	Data shared by programs. Delete only leftovers of programs you uninstalled.
+605	Every user's personal files and app data. Double-click to see what's inside.
+606	Shared Windows user folder.
+607	A user's personal folder.
+608	Data of Microsoft Store apps. Remove the app in Settings → Apps instead.
+609	Settings and data of your apps (saves, logins, chats). Delete only leftovers of apps you've uninstalled.
+610	Downloads. Old installers (.exe/.msi) and archives here are usually safe to delete.
+611	OneDrive. Files here may also be in the cloud - deleting syncs everywhere.
+612	Your personal files. Only you know if you still need them.
+613	Settings folder of a program or tool.
+614	Inside your user folder. Probably yours - check before deleting.
+615	Your main drive.
+616	Not a standard Windows folder. Check what it is before deleting.
+617	Measuring {root} ... {count:,} files, {running} so far
+618	Videos
+619	Pictures
+620	Music & audio
+621	Archives & disk images
+622	Installers
+623	Documents
+624	Comparing files... {n:,}/{count:,}
+625	This program still looks installed, so SPX won't remove its entry.
+626	SPX couldn't save a backup of the entry first, so nothing was changed.
+627	Windows needs administrator rights for this one. Use Deep clean mode and try again.
+628	Windows didn't allow it ({x}).
+629	Removed. A backup was saved:\n{backup}\n\nDouble-click that file to put the entry back.
+630	This app
+631	A normal app. Uninstalling it won't touch your own files (documents, photos, videos), and you can download it again anytime.
+632	Shared building block that many programs and games need to start. Tiny - removing it saves almost nothing and can stop your apps from opening.
+633	Shared building block (.NET) that many programs need. Removing it can stop them from opening.
+634	Graphics building block games need.
+635	Windows part many apps use to show their windows. Windows reinstalls it anyway.
+636	Part of Windows - Windows and other apps rely on it.
+637	Tool from your PC's manufacturer. Usually safe, but special keys (volume, brightness, fan) or updates for your PC may stop working.
+638	Driver or Windows component: it lets Windows talk to your hardware (sound, Wi-Fi, USB, chipset, screen...). Uninstalling it can make that hardware stop working.
+639	Security software. If you remove it, make sure Windows Security (Defender) turns on afterwards.
+640	⚠ Uninstalling Steam also deletes ALL your Steam games. To free space, uninstall single games inside Steam instead (right-click game → Manage → Uninstall).
+641	Your Epic games need it to start. Uninstall single games inside the launcher instead.
+642	Epic games and some other games need it to log in and play online. Remove it only if you have no Epic games.
+643	Game launcher - games installed through it may stop working or be removed with it.
+644	Java. Some programs and games (for example Minecraft launchers) need it. Remove it only if nothing you use needs Java.
+645	Programming / developer tool. If you code, or an app you use needs it, keep it. Projects and virtual machines that depend on it will stop working.
+646	Small shared part that some games or audio apps need. Not worth removing unless you know it's unused.
+647	Syncs your files with the cloud. Your files stay online, but this PC stops syncing them.
+648	Microsoft Office (Word, Excel, Teams...). You need your Microsoft account to install it again.
+649	Keeps its main program updated. Remove it only with that program.
+650	This is SPX. To remove it, use the About tab → Uninstall SPX.
+651	Part of Windows - you need it to install apps, stay protected or get help.
+652	Made by your hardware's manufacturer - it controls a driver or device in your PC.
+653	A Microsoft Store app that came with Windows. Remove it only if you never use it - you can get it back free from the Microsoft Store.
+654	A Microsoft Store app. You can install it again from the Microsoft Store anytime.
+655	Steam game. Uninstalling goes through Steam, and you can download it again from your Steam library anytime. Saves are usually kept in Steam Cloud.
+656	Made by your hardware's manufacturer - probably a driver your PC needs.
+657	Today
+658	Yesterday
+659	1 month ago
+660	{n} months ago
+661	1+ year ago
+662	{n}+ years ago
+663	The download was incomplete. Please try again later.
+664	The downloaded update didn't pass SPX's safety check, so it was not installed. Please try again later.
+665	SPX could not be updated because it is still running. Close SPX and run the update again.
+666	SPX updated
+667	SPX was updated to version {version}.
+668	SPX update available
+669	SPX {version} is ready. Open SPX to update - it takes a few seconds.
+670	The app is open. Close it and try again.
+671	A file of the app is in use. Close the app and try again.
+672	Another install is running. Try again when it has finished.
+673	The disk is full.
+674	No internet connection.
+675	Restart the PC first, then try again.
+676	Cancelled.
+677	Blocked by your organisation's policy.
+678	The download didn't match what was expected, so it wasn't installed (safety check).
+679	No update for this app on this PC (it may need the app maker's own updater).
+680	The app maker's terms must be accepted - update it from the app itself.
+681	Needs administrator permission, which was refused.
+682	winget stopped with code {code}
+683	It took too long and was stopped.
+684	Something went wrong (code {code}).
+685	Skipped - the PC was on battery (tries again tomorrow)
+686	Skipped - you were using the PC (tries again tomorrow)
+687	Weekly clean
+688	SPX auto-clean
+689	Freed {total} of junk ({files:,} files).
+690	SPX has been removed.
+691	Update the installed SPX to this version?
+692	Install SPX on this PC?\n\nThis adds SPX to your Start menu and Desktop.\nChoose 'No' to just run it once without installing.
+693	SPX is still open, so it can't be updated yet.\n\nClose the SPX window (also check the taskbar), then press Retry.
+694	Installation failed:\n{e}
+695	This is SPX
+696	Part of Windows - keep it running
+697	Every open tab uses RAM - close the tabs you don't need
+698	Close it if you're not using it right now
+699	Windows Security - keep it on
+700	Sound driver - keep it on
+701	Graphics driver - keep it on
+702	Keyboard input - keep it on
+703	Touchpad driver - keep it on
+704	Turn off to start Windows faster - you can still open it yourself
+705	Turned off - it won't start with Windows

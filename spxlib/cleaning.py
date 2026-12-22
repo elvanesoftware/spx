@@ -195,6 +195,8 @@ def make_categories(only_present=True):
         Category("recycle", _("Recycle Bin"), lambda: [],
                  _("Deleted forever - check it first!"), default=False, auto=False),
     ]
+    if S.STORE:                 # the Store build has no administrator mode, so it doesn't offer what needs it
+        cats = [c for c in cats if not c.admin]
     return [c for c in cats if c.present()] if only_present else cats
 
 

@@ -386,7 +386,12 @@ EXCLUDED = []          # folders the user told SPX never to touch (settings "exc
 
 
 def load_exclusions():
-    EXCLUDED[:] = [norm(x).rstrip("\\") for x in S.get_settings().get("exclusions", []) if x]
+    """Returns False (and keeps the list it had) if the settings file is locked."""
+    s = S.get_settings()
+    if S.SETTINGS_FILE in S._unread:
+        return False
+    EXCLUDED[:] = [norm(x).rstrip("\\") for x in s.get("exclusions", []) if x]
+    return True
 
 
 def is_excluded(path):

@@ -31,6 +31,14 @@ OLD_WINDOWS_TEXT = N_(
     "that none of your personal files are inside. After removing it you can no longer roll back to the old "
     "version. Windows also removes it by itself after about 10 days.")
 
+OLD_WINDOWS_STORE_TEXT = N_(
+    "This is NOT your current Windows - that one is C:\\Windows. Windows.old is a backup copy of your previous Windows, "
+    "made during a big update so you can go back to it. If your PC works fine, you can remove it in Windows' storage "
+    "settings: the button below opens them. Windows also removes it by itself after about 10 days.")
+if S.STORE:                     # no administrator mode there, so nothing may point to Deep clean mode
+    OLD_WINDOWS_TEXT = OLD_WINDOWS_STORE_TEXT
+    KINDS["hidden"] = (KINDS["hidden"][0], N_("Only Windows can open it"), KINDS["hidden"][2])
+
 JUNK_SEGMENTS = {"cache", "cache2", "code cache", "gpucache", "crashdumps", "inetcache", "d3dscache",
                  "dxcache", "glcache", "shadercache", "htmlcache", "cacheddata", "temp", "tmp",
                  "webcache", "dawncache", "grshadercache", "shadercache", "service worker"}
@@ -95,10 +103,10 @@ def classify(path, is_dir=True):
     if not is_dir:
         if base == "pagefile.sys":
             return "system", _("Virtual memory. Windows manages its size automatically.")
-        if base == "hiberfil.sys":
+        if base == "hiberfil.sys" and not S.STORE:       # (turning it off needs administrator rights)
             return "system", (_("Hibernation file. You can free it by turning hibernation off: "
                               "run 'powercfg /h off' in an admin terminal."))
-        if base in ("swapfile.sys", "bootmgr", "dumpstack.log.tmp", "dumpstack.log"):
+        if base in ("hiberfil.sys", "swapfile.sys", "bootmgr", "dumpstack.log.tmp", "dumpstack.log"):
             return "system", _("Windows startup / memory file.")
         if base.startswith("ntuser."):
             return "system", _("Your Windows user profile settings.")
@@ -111,6 +119,8 @@ def classify(path, is_dir=True):
     if _is_junk_root(p):
         return "junk", _("Temporary or cache files. Apps and Windows rebuild them when needed.")
     if under(j(win, "temp")) or under(j(win, "softwaredistribution", "download")):
+        if S.STORE:
+            return "system", _("Temporary Windows files. You can clean them in Windows' storage settings.")
         return "junk", _("Temporary Windows files. Safe to delete (needs admin).")
     if under(j(win, "installer")):
         return "system", _("Windows Installer cache. Needed to repair or uninstall programs - don't delete.")

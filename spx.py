@@ -44,7 +44,7 @@ sys.modules.setdefault("spx", sys.modules[__name__])   # spxlib modules do `impo
 
 APP_NAME = "SPX"
 APP_LONG = "SPX - Scan · Purge · eXpand"
-APP_VERSION = "2.11.0"
+APP_VERSION = "2.11.1"
 PUBLISHER = "Elvane Software"
 FEEDBACK_EMAIL = "support@spxclean.com"
 CONSENT_VERSION = 2   # 2 = the stats question also covers error reports (2.9.1+); errors need this
@@ -72,8 +72,32 @@ if FROZEN:
 ONEDIR = FROZEN and os.path.normcase(os.path.dirname(getattr(sys, "_MEIPASS", "") or "?")) == \
     os.path.normcase(os.path.dirname(sys.executable))
 
+
+def store_family():
+    """The package family name when SPX runs from its Microsoft Store (MSIX) package, else ''."""
+    try:
+        n = ctypes.c_uint32(0)
+        # ERROR_INSUFFICIENT_BUFFER (122) = we have a package identity; APPMODEL_ERROR_NO_PACKAGE (15700) = we don't
+        if ctypes.windll.kernel32.GetCurrentPackageFamilyName(ctypes.byref(n), None) != 122:
+            return ""
+        buf = ctypes.create_unicode_buffer(n.value)
+        return buf.value if ctypes.windll.kernel32.GetCurrentPackageFamilyName(ctypes.byref(n), buf) == 0 else ""
+    except (AttributeError, OSError):
+        return ""
+
+
+# Store mode: the Microsoft Store installs, updates and removes SPX, so SPX doesn't do it itself. Its .exe lives in
+# a folder that changes with every update, so anything that starts SPX later (weekly task, restart after
+# Theme / Language) uses the app's command alias instead (declared in store/AppxManifest.xml).
+# It also never asks for administrator rights there (no Deep clean mode), and leaves out what only works with them or
+# with changes to other programs' registry entries: Microsoft doesn't allow those capabilities (store/README.md).
+STORE_FAMILY = store_family() if FROZEN else os.environ.get("SPX_TEST_STORE", "")     # env: dev testing
+STORE = bool(STORE_FAMILY)
+
 INSTALL_DIR = os.path.join(LOCAL, "Programs", APP_NAME)   # standard per-user program folder
 INSTALLED_EXE = os.path.join(INSTALL_DIR, "SPX.exe")
+if STORE:       # settings, stats and logs live in the package's own folder: Windows removes them with the app
+    INSTALL_DIR = os.path.join(LOCAL, "Packages", STORE_FAMILY, "LocalCache", APP_NAME)
 LOG_DIR = os.path.join(INSTALL_DIR, "logs")
 AUTO_STAMP = os.path.join(INSTALL_DIR, "last_auto_clean.txt")
 TASK_NAME = "SPX weekly clean"
@@ -250,20 +274,6 @@ def inside(path, root):
     return norm(path).startswith(norm(root).rstrip("\\") + "\\")
 
 
-def is_store_app():
-    """True when SPX runs from its Microsoft Store (MSIX) package."""
-    try:
-        n = ctypes.c_uint32(0)
-        # ERROR_INSUFFICIENT_BUFFER (122) = we have a package identity; APPMODEL_ERROR_NO_PACKAGE (15700) = we don't
-        return ctypes.windll.kernel32.GetCurrentPackageFullName(ctypes.byref(n), None) == 122
-    except (AttributeError, OSError):
-        return False
-
-
-# Store mode: the Microsoft Store installs, updates and removes SPX, so SPX doesn't do it itself. Its .exe lives in
-# a folder that changes with every update, so anything that starts SPX later (weekly task, right-click menu,
-# Deep clean mode) uses the app's command alias instead (declared in store/AppxManifest.xml).
-STORE = FROZEN and is_store_app()
 STORE_ALIAS = os.path.join(LOCAL, "Microsoft", "WindowsApps", "spxclean.exe")
 
 
@@ -345,23 +355,52 @@ def set_auto_task(on):
 SETTINGS_FILE = j(INSTALL_DIR, "settings.json")
 STATS_FILE = j(INSTALL_DIR, "stats.json")
 _file_lock = threading.Lock()
+_unread = set()          # files that stayed locked when SPX last tried to read them (see save_json)
+
+
+def _patiently(action):
+    """Windows locks a file for a moment while another SPX (or an antivirus) uses it: try again for up to a second."""
+    for wait in (0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 0.3):
+        try:
+            return action()
+        except PermissionError:
+            time.sleep(wait)
+    return action()
 
 
 def load_json(path):
-    try:
+    def read():
         with open(path, encoding="utf-8") as f:
-            data = json.load(f)
-        return data if isinstance(data, dict) else {}
-    except (OSError, ValueError):
+            return json.load(f)
+    try:
+        data = _patiently(read)
+    except PermissionError:
+        _unread.add(path)
         return {}
+    except (OSError, ValueError):
+        data = {}
+    _unread.discard(path)
+    return data if isinstance(data, dict) else {}
 
 
 def save_json(path, data):
+    """Returns True if it was saved. A locked file never stops SPX, and a file SPX couldn't read just before is
+    never overwritten: `data` would be missing everything that was in it."""
+    if path in _unread:
+        return False
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    tmp = path + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(data, f, indent=1)
-    os.replace(tmp, path)
+    tmp = f"{path}.{os.getpid()}.tmp"         # its own file per SPX: two open at once used to crash here
+    try:
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(data, f, indent=1)
+        _patiently(lambda: os.replace(tmp, path))
+        return True
+    except PermissionError:
+        try:
+            os.remove(tmp)
+        except OSError:
+            pass
+        return False
 
 
 def get_settings():
@@ -702,7 +741,7 @@ def run_gui():
     disk_lbl.pack(anchor="e")
     disk_bar = ttk.Progressbar(drive_card, length=300, maximum=100)
     disk_bar.pack(anchor="e", pady=(6, 0))
-    if not admin:
+    if not admin and not STORE:
         def restart_admin():
             cmd = self_command()
             ctypes.windll.shell32.ShellExecuteW(None, "runas", cmd[0],
@@ -1305,7 +1344,12 @@ def run_gui():
             return
         path, is_dir, values = info
         kind, why = classify(path, is_dir)
-        if kind == "oldwin":
+        if kind == "oldwin" and STORE:
+            messagebox.showinfo(_("Remove old Windows"), _(
+                "Windows' own storage settings open now. Open Temporary files there and remove the previous Windows "
+                "installation.\n\nAfter that you can no longer go back to your previous Windows version."))
+            os.startfile("ms-settings:storagesense")
+        elif kind == "oldwin":
             set_busy(True, _("Checking the old Windows backup for personal files..."))
             threading.Thread(target=lambda: events.put(("oldwin_info", old_windows_info())), daemon=True).start()
         elif kind in ("program", "game"):
@@ -1529,7 +1573,11 @@ def run_gui():
                 except (tk.TclError, ValueError):
                     pass
                 s["exclusions"] = list(ex_list.get(0, "end"))
-                save_json(SETTINGS_FILE, s)
+                saved = save_json(SETTINGS_FILE, s)
+            if not saved:                     # keep the window open, so nothing the user typed is lost
+                messagebox.showwarning("SPX", _("Couldn't save - the settings file is in use. Please try again in a moment."),
+                                       parent=win)
+                return
             load_exclusions()
             status.config(text=_("Auto-clean settings saved."))
             win.destroy()
@@ -1627,6 +1675,7 @@ def run_gui():
     ttk.Label(t_ram, style="Hint.TLabel", wraplength=1080, justify="left", text=(
         (_("Free up RAM asks every program to give back memory it isn't using right now, and clears the memory "
            "cache Windows keeps.") if admin else
+         _("Free up RAM asks every program to give back memory it isn't using right now.") if STORE else
          _("Free up RAM asks every program to give back memory it isn't using right now. In Deep clean mode it "
            "also clears the memory cache Windows keeps."))
         + " " + _("Best right before a game or a heavy app. RAM slowly fills up again as you use your PC - "
@@ -1739,9 +1788,10 @@ def run_gui():
     st_on_btn.pack(side="right")
     st_off_btn = ttk.Button(st_bottom, text=_("Turn off"), style="Accent.TButton")
     st_off_btn.pack(side="right", padx=8)
-    st_rows = {}
+    st_rows, st_state = {}, {"stale": False}
 
     def load_startup():
+        st_state["stale"] = False
         st_tree.delete(*st_tree.get_children())
         st_rows.clear()
         items = startup_items()
@@ -1767,6 +1817,13 @@ def run_gui():
         if not on and it["keep"] and not messagebox.askyesno(
                 _("Turn off"), _("{name}: {note}.\n\nTurn it off anyway?").format(name=it['name'], note=it['note'])):
             return
+        if STORE:           # a Store app can't change this switch itself: Windows' own page can
+            messagebox.showinfo("SPX", _("Windows' own Startup settings open now. Turn {name} on or off there.")
+                                .format(name=it["name"]))
+            os.startfile("ms-settings:startupapps")
+            # show the new state when the user is back in SPX (a moment later: closing this message also gives focus)
+            root.after(1500, lambda: st_state.update(stale=True))
+            return
         try:
             set_startup(it, on)
         except PermissionError:
@@ -1783,6 +1840,8 @@ def run_gui():
     st_off_btn.config(command=lambda: toggle_startup(False))
     st_on_btn.config(command=lambda: toggle_startup(True))
     nb.bind("<<NotebookTabChanged>>", lambda e: load_startup() if nb.select() == str(t_start) else None, add="+")
+    if STORE:
+        root.bind("<FocusIn>", lambda e: load_startup() if st_state["stale"] and e.widget is root else None, add="+")
 
     # ================= tab 3: programs
     t_prog = ttk.Frame(nb, padding=12)
@@ -1941,7 +2000,7 @@ def run_gui():
             used = last_used_map()
             for p in progs:
                 p["_verdict"], p["_why"] = classify_program(p)
-                p["_broken"] = is_leftover_entry(p)
+                p["_broken"] = not STORE and is_leftover_entry(p)
                 p["_last"] = max((used.get(e, 0) for e in program_exes(p)), default=0)
             events.put(("progs", progs))
             # measure programs that don't report their size
@@ -2819,7 +2878,7 @@ def run_gui():
     exp_var = tk.BooleanVar(value=explorer_menu_on())
 
     def toggle_explorer():
-        if not FROZEN or not (STORE or os.path.exists(INSTALLED_EXE)):
+        if not FROZEN or not os.path.exists(INSTALLED_EXE):
             exp_var.set(False)
             messagebox.showinfo("SPX", _("Install SPX first (run SPX.exe and choose Install), then turn this on."))
             return
@@ -2829,8 +2888,9 @@ def run_gui():
             return
         status.config(text=_("Right-click 'Analyse with SPX' is ON. On Windows 11 it's under 'Show more options'.")
                       if exp_var.get() else _("Right-click 'Analyse with SPX' is OFF."))
-    ttk.Checkbutton(prefs, text=_("Add 'Analyse with SPX' when you right-click a folder"), variable=exp_var,
-                    style="Switch.TCheckbutton", command=toggle_explorer).pack(anchor="w", pady=(8, 0))
+    if not STORE:                       # a Store app's registry entries are private to it: Explorer wouldn't see them
+        ttk.Checkbutton(prefs, text=_("Add 'Analyse with SPX' when you right-click a folder"), variable=exp_var,
+                        style="Switch.TCheckbutton", command=toggle_explorer).pack(anchor="w", pady=(8, 0))
     keys_label = ttk.Label(prefs, style="Muted.TLabel", text=_("Keyboard: Ctrl+1 to Ctrl+9 switch tabs  ·  F5 scan / refresh  ·  "
                                                 "Ctrl+F search programs  ·  Delete removes the selected item  ·  "
                                                 "Enter opens  ·  Backspace goes up"))
@@ -2962,8 +3022,9 @@ def run_gui():
                         msg += "\n\n" + _("Not cleaned this time ({size}):").format(
                             size=human(sum(s for _n, _r, s in skipped))) + "\n" + "\n".join(
                             f"  • {n}: {human(s)}  ({r})" for n, r, s in sorted(skipped, key=lambda x: -x[2])) + \
-                            "\n\n" + _("Close those programs, or use Deep clean mode for the ones that need admin, "
-                                       "then click Clean my PC again.")
+                            "\n\n" + (_("Close those programs, then click Clean my PC again.") if STORE else
+                                        _("Close those programs, or use Deep clean mode for the ones that need admin, "
+                                          "then click Clean my PC again."))
                     messagebox.showinfo(_("Clean my PC"), msg)
                 elif kind == "ram_done":
                     freed, trimmed, standby, cache_cleared = data
@@ -3016,7 +3077,7 @@ def run_gui():
                                        "size is counted as Protected.") if whole_drive else
                                      _("SPX couldn't look inside {count:,} folder(s) - Windows protects them."))
                                     .format(count=len(errors))
-                                    + ("" if admin else " " + _("Deep clean mode can see more.")))
+                                    + ("" if admin or STORE else " " + _("Deep clean mode can see more.")))
                     growth_lbl.config(text="\n".join(info))
                     threading.Thread(target=lambda d=du_state["root"]: events.put(
                         ("health", (d, drive_health(d)))), daemon=True).start()
@@ -3033,7 +3094,7 @@ def run_gui():
                         text += _("  ·  {oldwin} old Windows backup").format(oldwin=human(kinds['oldwin']))
                     summary_lbl.config(text=text)
                     set_busy(False, _("Done. Double-click a folder to look inside. Colours show what's safe to delete.")
-                                    + ("" if admin else _("  Tip: 'Deep clean mode' also shows inside protected folders.")))
+                                    + ("" if admin or STORE else _("  Tip: 'Deep clean mode' also shows inside protected folders.")))
                 elif kind == "du_deleted":
                     path, freed, deleted, failed = data
                     add_stats(cleans=1, bytes_freed=freed, files_deleted=deleted, biggest_clean=freed)
@@ -3270,6 +3331,9 @@ def run_gui():
                                      "1. Install the program again (same version if you can), then uninstall it "
                                      "normally - this cleans up properly.\n"
                                      "2. Or try Windows Apps settings, which opens now."))
+                        elif STORE:
+                            why = _("Windows couldn't start its uninstaller (it may need permission, or it's damaged).\n\n"
+                                    "You can uninstall it from Windows Apps settings, which opens now.")
                         else:
                             why = (_("Windows couldn't start its uninstaller (it may need permission, or it's damaged).\n\n"
                                    "What you can do:\n1. Try again in Deep clean mode.\n"
@@ -3393,6 +3457,12 @@ def run_gui():
             set_setting("welcomed", True)
             messagebox.showinfo(
                 _("Welcome to SPX"),
+                _("SPX shows what fills your PC and helps you free space safely.\n\n"
+                "•  Nothing is deleted until you click a button and say yes.\n"
+                "•  Windows and program files are protected - SPX won't delete them.\n"
+                "•  Your own files go to the Recycle Bin, so you can get them back.\n"
+                "•  Everything is checked on this PC. Your files and programs are never sent anywhere.\n\n"
+                "Tip: Ctrl+1 to Ctrl+9 switch tabs, F5 scans the tab you're on.") if STORE else
                 _("SPX shows what fills your PC and helps you free space safely.\n\n"
                 "•  Nothing is deleted until you click a button and say yes.\n"
                 "•  Windows and program files are protected - SPX won't delete them.\n"

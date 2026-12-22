@@ -108,7 +108,8 @@ def run_auto_clean(force=False):
     if not force and cfg["auto_idle_only"] and idle_seconds() < 10 * 60:
         log_auto_run(N_("Skipped - you were using the PC (tries again tomorrow)"))
         return
-    S.load_exclusions()
+    if not S.load_exclusions():        # can't tell which folders the user excluded: clean nothing, try tomorrow
+        return
     admin, procs = S.is_admin(), running_processes()
     with S.open_log("auto") as log:
         total = files = 0
